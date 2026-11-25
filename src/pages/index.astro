@@ -5,6 +5,17 @@ import { UPDATE_TYPE, UPDATES_V2 } from "../constants/updates.constants";
 import { TITLE, DESCRIPTION } from "../constants/seo.constants";
 import { heading, label, text } from "../styles/text.styles";
 import { twMerge } from "tailwind-merge";
+import { WORK_HISTORY } from "../data/experience";
+
+const workHistory = [...WORK_HISTORY].sort((a, b) => {
+  const recentYear = (entry: (typeof WORK_HISTORY)[number]) =>
+    Math.max(
+      0,
+      ...entry.positions.map(({ startDate, endDate }) => endDate ?? startDate),
+    );
+
+  return recentYear(b) - recentYear(a);
+});
 ---
 
 <Layout title={TITLE} description={DESCRIPTION}>
@@ -15,6 +26,68 @@ import { twMerge } from "tailwind-merge";
     </h1>
 
     <section>
+      <h2 class={twMerge(label, "mb-6")}>Work history</h2>
+      <ul class="grid divide-y divide-border-soft">
+        {workHistory.map(({ company, description, logos, positions }) => (
+          <li class="grid grid-cols-[4rem_1fr] items-start gap-8 py-6 first:pt-0 last:pb-0">
+            <span class="grid size-16 shrink-0 place-items-center rounded-xl border border-border-soft bg-surface p-3">
+              {logos?.cropped ? (
+                <img
+                  class="max-h-7 max-w-7 object-contain"
+                  src={logos.cropped}
+                  alt={`${company} logo`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <span class="font-medium text-text-muted" aria-hidden="true">
+                  {company.slice(0, 1)}
+                </span>
+              )}
+            </span>
+            <div class="grid gap-3">
+              <h3 class={heading({ level: "h5", weight: "medium" })}>
+                {company}
+              </h3>
+              <ul class="grid gap-1">
+                {[...positions]
+                  .sort((a, b) => b.startDate - a.startDate)
+                  .map((position) => {
+                    const isCurrent = !position.endDate;
+
+                    return (
+                      <li class="flex items-baseline justify-between gap-4">
+                        <div class="relative flex items-center">
+                          {positions.length === 1 && isCurrent && (
+                            <>
+                              <span
+                                class="absolute -left-2.75 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-accent"
+                                aria-hidden="true"
+                              />
+                              <span class="sr-only">Current role</span>
+                            </>
+                          )}
+                          <span class={text({ size: "sm", weight: "medium" })}>
+                            {position.title}
+                          </span>
+                        </div>
+                        <span class="shrink-0 font-mono text-xs tracking-wide text-text-muted">
+                          {position.startDate}-{position.endDate ?? "Present"}
+                        </span>
+                      </li>
+                    );
+                  })}
+              </ul>
+              <p class={text({ color: "secondary", className: "text-pretty" })}>
+                {description}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- <section>
       <h2 class={twMerge(label, "mb-6")}>Updates</h2>
       <ul class="grid gap-8">
         {UPDATES_V2.map(({ year, updates }) => (
@@ -42,6 +115,6 @@ import { twMerge } from "tailwind-merge";
           </li>
         ))}
       </ul>
-    </section>
+    </section> -->
   </Main>
 </Layout>
