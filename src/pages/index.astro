@@ -26,11 +26,11 @@ const workHistory = [...WORK_HISTORY].sort((a, b) => {
     </h1>
 
     <section>
-      <h2 class={twMerge(label, "mb-6")}>Work history</h2>
+      <h2 class={twMerge(label, "mb-6")}>Experience</h2>
       <ul class="grid divide-y divide-border-soft">
         {workHistory.map(({ company, description, logos, positions }) => (
-          <li class="grid grid-cols-[4rem_1fr] items-start gap-8 py-6 first:pt-0 last:pb-0">
-            <span class="grid size-16 shrink-0 place-items-center rounded-xl border border-border-soft bg-surface p-3">
+          <li class="grid grid-cols-[3rem_1fr] items-start gap-4 py-6 md:grid-cols-[4rem_1fr] md:gap-8 first:pt-0 last:pb-0">
+            <span class="grid size-12 shrink-0 place-items-center rounded-xl border border-border-soft bg-surface p-2 md:size-16 md:p-3">
               {logos?.cropped ? (
                 <img
                   class="max-h-7 max-w-7 object-contain"
@@ -45,39 +45,43 @@ const workHistory = [...WORK_HISTORY].sort((a, b) => {
                 </span>
               )}
             </span>
-            <div class="grid gap-3">
-              <h3 class={heading({ level: "h5", weight: "medium" })}>
-                {company}
-              </h3>
-              <ul class="grid gap-1">
-                {[...positions]
-                  .sort((a, b) => b.startDate - a.startDate)
-                  .map((position) => {
-                    const isCurrent = !position.endDate;
+            <div class="grid gap-2">
+              <div class="grid gap-0.5">
+                <h3 class={heading({ level: "h5", weight: "medium" })}>
+                  {company}
+                </h3>
+                <ul class="grid gap-0.5">
+                  {[...positions]
+                    .sort((a, b) => b.startDate - a.startDate)
+                    .map((position) => {
+                      const isCurrent = !position.endDate;
 
-                    return (
-                      <li class="flex items-baseline justify-between gap-4">
-                        <div class="relative flex items-center">
-                          {positions.length === 1 && isCurrent && (
-                            <>
-                              <span
-                                class="absolute -left-2.75 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-accent"
-                                aria-hidden="true"
-                              />
-                              <span class="sr-only">Current role</span>
-                            </>
-                          )}
-                          <span class={text({ size: "sm", weight: "medium" })}>
-                            {position.title}
+                      return (
+                        <li class="flex items-baseline justify-between gap-4">
+                          <div class="relative flex items-center gap-2 md:gap-0">
+                            {positions.length === 1 && isCurrent && (
+                              <>
+                                <span
+                                  class="size-1.5 shrink-0 rounded-full bg-accent md:absolute md:-left-2.75 md:top-1/2 md:-translate-y-1/2"
+                                  aria-hidden="true"
+                                />
+                                <span class="sr-only">Current role</span>
+                              </>
+                            )}
+                            <span
+                              class={text({ size: "sm", weight: "medium" })}
+                            >
+                              {position.title}
+                            </span>
+                          </div>
+                          <span class="shrink-0 font-mono text-xs tracking-wide text-text-muted">
+                            {position.startDate}-{position.endDate ?? "Present"}
                           </span>
-                        </div>
-                        <span class="shrink-0 font-mono text-xs tracking-wide text-text-muted">
-                          {position.startDate}-{position.endDate ?? "Present"}
-                        </span>
-                      </li>
-                    );
-                  })}
-              </ul>
+                        </li>
+                      );
+                    })}
+                </ul>
+              </div>
               <p class={text({ color: "secondary", className: "text-pretty" })}>
                 {description}
               </p>

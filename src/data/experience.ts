@@ -11,10 +11,10 @@ export interface WorkHistoryEntry {
     startDate: number;
     endDate?: number;
   }[];
-  accomplishments?: {
-    year: number;
-    description: string;
-  }[];
+  // accomplishments?: {
+  //   year: number;
+  //   description: string;
+  // }[];
   workSamples?: {
     image: string;
     caption: string;
@@ -30,7 +30,7 @@ export const WORK_HISTORY: WorkHistoryEntry[] = [
   {
     company: "ClearOne Advantage",
     description:
-      "Building full-stack products with React, TypeScript, and Node.js.",
+      "As a member of the Lead Experience Pod, my team is responsible for maintaining multiple properties that support the company's lead generation. I also serve as the engineering lead for Beacon UI, the company's web component library.",
     logos: {
       full: "/experience/clearone-full.svg",
       cropped: "/experience/clearone-thumb.svg",
@@ -40,7 +40,7 @@ export const WORK_HISTORY: WorkHistoryEntry[] = [
   {
     company: "BreakLine",
     description:
-      "Building recruiting products and internal tools for candidate outreach, partner workflows, and staff operations.",
+      "Worked across the platform monorepo, building shared UI components, developing core product flows, and creating the BreakLine Partners microsite,",
     logos: {
       full: "/experience/breakline-full.svg",
       cropped: "/experience/breakline-thumb.svg",
@@ -48,44 +48,17 @@ export const WORK_HISTORY: WorkHistoryEntry[] = [
     positions: [
       { title: "Senior Frontend Engineer", startDate: 2025, endDate: 2026 },
     ],
-    accomplishments: [
-      {
-        year: 2026,
-        description: "Launched an improved candidate invitation flow.",
-      },
-      {
-        year: 2026,
-        description: "Launched the BreakLine Partners microsite.",
-      },
-      {
-        year: 2026,
-        description:
-          "Launched improved partner and staff management dashboards.",
-      },
-      {
-        year: 2025,
-        description:
-          "Launched an internal browser extension for candidate sourcing and outreach.",
-      },
-    ],
   },
   {
     company: "BDG Partners",
     description:
-      "Developing web app features, including real-time queue status updates.",
+      "Owned and maintained a suite of internal tools, web applications, and point-of-sale integrations responsible for ticket sales and competitive pricing analysis.",
     positions: [{ title: "Software Engineer", startDate: 2024, endDate: 2025 }],
-    accomplishments: [
-      {
-        year: 2025,
-        description:
-          "Launched real-time queue status updates in the BDG web app.",
-      },
-    ],
   },
   {
     company: "Elegant Seagulls",
     description:
-      "Led frontend development and technical direction across agency and client web projects.",
+      "Worked across frontend development and technical leadership on projects for clients including Audible and Forbes, contributing to major redesigns, experimentation, and internal tooling.",
     logos: {
       full: "/experience/es-full.svg",
       cropped: "/experience/es-thumb.svg",
@@ -101,37 +74,6 @@ export const WORK_HISTORY: WorkHistoryEntry[] = [
         title: "Frontend Developer",
         startDate: 2016,
         endDate: 2018,
-      },
-    ],
-    accomplishments: [
-      {
-        year: 2023,
-        description: "Launched the Elegant Seagulls Sauce website.",
-      },
-      {
-        year: 2022,
-        description: "The agency site received Site of the Day recognition.",
-      },
-      {
-        year: 2017,
-        description: "The agency site received an Honorable Mention.",
-      },
-    ],
-    awards: [
-      {
-        year: 2023,
-        name: "Sauce Honorable Mention",
-        organization: "Awwwards",
-      },
-      {
-        year: 2022,
-        name: "Site of the Day",
-        organization: "Awwwards",
-      },
-      {
-        year: 2017,
-        name: "Agency site Honorable Mention",
-        organization: "Awwwards",
       },
     ],
   },
