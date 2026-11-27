@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from "cva";
+import { cn } from "../helpers/cn";
 
 export const text = cva([], {
   variants: {
@@ -29,12 +30,12 @@ export type TextVariants = VariantProps<typeof text>;
 export const heading = cva("tracking-tight", {
   variants: {
     level: {
-      h1: "text-3xl md:text-5xl leading-[1.1] md:leading-[1.05]",
-      h2: "text-3xl md:text-4xl leading-[1.1]",
-      h3: "text-3xl md:text-3xl leading-[1.1]",
-      h4: "text-2xl md:text-2xl leading-[1.15]",
-      h5: "text-xl md:text-xl leading-tight",
-      h6: "text-base md:leading-tight",
+      h1: "text-3xl md:text-5xl leading-[1.1] md:leading-[1.05] font-normal",
+      h2: "text-3xl md:text-4xl leading-[1.1] font-normal",
+      h3: "text-3xl leading-[1.1] font-medium",
+      h4: "text-2xl leading-[1.15] font-medium",
+      h5: "text-xl leading-tight font-medium",
+      h6: "text-base md:leading-tight font-semibold",
     },
     weight: {
       regular: "font-normal",

@@ -1,0 +1,60 @@
+---
+title: Designing with constraints
+description: A placeholder article to preview the writing layout, typography, links, lists, quotes, and code highlighting.
+lead: Constraints can make a design clearer by focusing attention on the choices that matter most.
+status: draft
+publishedAt: 2026-11-26
+tags:
+  - design
+  - development
+---
+
+Good constraints help us spend attention where it matters. They give a project a shape, make tradeoffs visible, and leave room for the details that make an experience feel considered.
+
+## Start with the reader
+
+Before choosing a framework or sketching a layout, get clear on what someone came to do. A useful first pass is to write down:
+
+- what they already know
+- what they need to understand
+- what action they should be able to take next
+
+From there, the interface can stay focused. [A clear link](https://example.com) should say where it goes, and each section should earn its space.
+
+> The best starting point is often a smaller question: what does this person need right now?
+
+### Let the outline do its job
+
+#### Keep each section focused
+
+##### Make supporting detail quieter
+
+###### Use the smallest heading sparingly
+
+This heading ladder exercises every level from the article title through level six. The levels should remain visibly distinct while keeping a consistent family resemblance.
+
+## Make the structure visible
+
+Headings give a long page a useful outline. Smaller details like dates, captions, and code samples should support that structure without competing with it.
+
+Here is a small example of a semantic link style:
+
+```ts
+const article = {
+  title: "Designing with constraints",
+  status: "published",
+  tags: ["design", "development"],
+};
+
+function getArticleHref(slug: string) {
+  return `/writing/${slug}`;
+}
+```
+
+The code sample is followed by another heading to check that code blocks and headings keep comfortable spacing when they meet.
+
+## Leave room to iterate
+
+The first version only needs to make the important parts easy to see. Once those are in place, spacing, tone, and interaction details can be refined with real content and feedback.
+
+That is the point of this placeholder: one realistic page, with enough variety to see how the writing system holds together.
