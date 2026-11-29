@@ -1,5 +1,7 @@
 ## Development
 
+- Install Astro integrations with Astro's installer (`pnpm astro add <integration>`) instead of adding them directly with the package manager.
+
 When starting the dev server, use background mode:
 
 ```
