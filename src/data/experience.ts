@@ -40,7 +40,7 @@ export const WORK_HISTORY: WorkHistoryEntry[] = [
   {
     company: "BreakLine",
     description:
-      "Worked across the platform monorepo, building shared UI components, developing core product flows, and creating the BreakLine Partners microsite,",
+      "Worked across the platform monorepo, building shared UI components, developing core product flows, and contributing to the BreakLine Partners microsite.",
     logos: {
       full: "/experience/breakline-full.svg",
       cropped: "/experience/breakline-thumb.svg",
