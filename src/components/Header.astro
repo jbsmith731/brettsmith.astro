@@ -14,14 +14,14 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
       <ul class="flex gap-6">
         <li>
           <a
-            href="/reading"
+            href="/writing"
             class={twMerge(
               linkText({ color: "primary" }),
               "aria-[current=page]:line-through decoration-accent decoration-[1.5px]",
             )}
-            aria-current={pathname === "/reading" ? "page" : undefined}
+            aria-current={pathname === "/writing" ? "page" : undefined}
           >
-            Reading
+            Writing
           </a>
         </li>
         <li>

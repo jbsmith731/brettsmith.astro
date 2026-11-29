@@ -1,0 +1,90 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Main from "../../components/Main.astro";
+import { createMetaTitle } from "../../helpers/seo.helpers";
+import { heading, linkText, text } from "../../styles/text.styles";
+import { cn } from "../../helpers/cn";
+import "../../styles/prose.css";
+
+export async function getStaticPaths() {
+  const now = new Date();
+  const isDevelopment = import.meta.env.MODE === "development";
+  const entries = await getCollection(
+    "writing",
+    ({ data }) =>
+      isDevelopment ||
+      (data.status === "published" &&
+        data.publishedAt !== undefined &&
+        data.publishedAt <= now),
+  );
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const dateFormat = new Intl.DateTimeFormat("en", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
+---
+
+<Layout
+  title={createMetaTitle(entry.data.title)}
+  description={entry.data.description}
+  meta={{
+    image: `/og/writing/${entry.id}.png`,
+    canonicalUrl: `/writing/${entry.id}`,
+    type: "article",
+  }}
+  noindex={
+    import.meta.env.MODE === "development" ||
+    entry.data.status !== "published" ||
+    !entry.data.publishedAt ||
+    entry.data.publishedAt > new Date()
+  }
+>
+  <Main class="container">
+    <article>
+      <a
+        href="/writing"
+        class={cn(
+          linkText({ color: "primary" }),
+          text({ size: "sm" }),
+          "mb-8 inline-block group",
+        )}
+      >
+        ← <span class="group-hover:underline">All writing</span>
+      </a>
+      <header class="mx-auto grid max-w-[62ch] justify-items-start gap-3 pt-2 pb-4 md:pt-4 md:pb-6">
+        <time
+          class={text({ size: "sm", color: "secondary" })}
+          datetime={entry.data.publishedAt!.toISOString()}
+        >
+          {dateFormat.format(entry.data.publishedAt!)}
+        </time>
+        <div class="grid gap-5">
+          <h1 class={heading({ level: "h1", weight: "regular" })}>
+            {entry.data.title}
+          </h1>
+          {entry.data.lead && (
+            <p
+              class={cn(
+                text({ size: "xl", color: "secondary" }),
+                "text-pretty",
+              )}
+            >
+              {entry.data.lead}
+            </p>
+          )}
+        </div>
+      </header>
+      <div class="prose mx-auto">
+        <Content />
+      </div>
+    </article>
+  </Main>
+</Layout>

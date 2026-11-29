@@ -5,16 +5,103 @@ import { UPDATE_TYPE, UPDATES_V2 } from "../constants/updates.constants";
 import { TITLE, DESCRIPTION } from "../constants/seo.constants";
 import { heading, label, text } from "../styles/text.styles";
 import { twMerge } from "tailwind-merge";
+import { WORK_HISTORY } from "../data/experience";
+import { cn } from "../helpers/cn";
+
+const workHistory = [...WORK_HISTORY].sort((a, b) => {
+  const recentYear = (entry: (typeof WORK_HISTORY)[number]) =>
+    Math.max(
+      0,
+      ...entry.positions.map(({ startDate, endDate }) => endDate ?? startDate),
+    );
+
+  return recentYear(b) - recentYear(a);
+});
 ---
 
 <Layout title={TITLE} description={DESCRIPTION}>
   <Main class="py-20 md:py-24 grid gap-20 md:gap-24">
-    <h1 class={heading({ level: "h2", weight: "regular" })}>
-      Hi, I'm Brett. I'm a Software Engineer building products with React,
-      TypeScript, &amp; Node.js
-    </h1>
+    <div class="grid gap-2 md:gap-3">
+      <h1 class={heading({ level: "h2", weight: "regular" })}>
+        Hi, I'm Brett. I'm a Software Engineer building products with React,
+        TypeScript, &amp; Node.js
+      </h1>
+      <p class={cn(text({ size: "xl", color: "secondary" }), "leading-[1.35]")}>
+        I'm currently a Fullstack Engineer at ClearOne Advantage where I'm
+        building Beacon UI, a design system library that will be used across all
+        web applications at ClearOne Advantage.
+      </p>
+    </div>
+
+    <div class="border-b border-border" />
 
     <section>
+      <h2 class={twMerge(label, "mb-6")}>Experience</h2>
+      <ul class="grid divide-y divide-border-soft">
+        {workHistory.map(({ company, description, logos, positions }) => (
+          <li class="grid grid-cols-[3rem_1fr] items-start gap-4 py-6 md:grid-cols-[4rem_1fr] md:gap-8 first:pt-0 last:pb-0">
+            <span class="grid size-12 shrink-0 place-items-center rounded-xl border border-border-soft bg-surface p-2 md:size-16 md:p-3">
+              {logos?.cropped ? (
+                <img
+                  class="max-h-7 max-w-7 object-contain"
+                  src={logos.cropped}
+                  alt={`${company} logo`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <span class="font-medium text-text-muted" aria-hidden="true">
+                  {company.slice(0, 1)}
+                </span>
+              )}
+            </span>
+            <div class="grid gap-2">
+              <div class="grid gap-0.5">
+                <h3 class={heading({ level: "h5", weight: "medium" })}>
+                  {company}
+                </h3>
+                <ul class="grid gap-0.5">
+                  {[...positions]
+                    .sort((a, b) => b.startDate - a.startDate)
+                    .map((position) => {
+                      const isCurrent = !position.endDate;
+
+                      return (
+                        <li class="flex items-baseline justify-between gap-4">
+                          <div class="relative flex items-center gap-2 md:gap-0">
+                            {positions.length === 1 && isCurrent && (
+                              <>
+                                <span
+                                  class="size-1.5 shrink-0 rounded-full bg-accent md:absolute md:-left-2.75 md:top-1/2 md:-translate-y-1/2"
+                                  aria-hidden="true"
+                                />
+                                <span class="sr-only">Current role</span>
+                              </>
+                            )}
+                            <span
+                              class={text({ size: "sm", weight: "medium" })}
+                            >
+                              {position.title}
+                            </span>
+                          </div>
+                          <span class="shrink-0 font-mono text-xs tracking-wide text-text-muted">
+                            {position.startDate}-{position.endDate ?? "Present"}
+                          </span>
+                        </li>
+                      );
+                    })}
+                </ul>
+              </div>
+              <p class={text({ color: "secondary", className: "text-pretty" })}>
+                {description}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- <section>
       <h2 class={twMerge(label, "mb-6")}>Updates</h2>
       <ul class="grid gap-8">
         {UPDATES_V2.map(({ year, updates }) => (
@@ -42,6 +129,6 @@ import { twMerge } from "tailwind-merge";
           </li>
         ))}
       </ul>
-    </section>
+    </section> -->
   </Main>
 </Layout>

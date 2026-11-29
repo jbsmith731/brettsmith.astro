@@ -1,0 +1,62 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Main from "../../components/Main.astro";
+import PageHero from "../../components/PageHero.astro";
+import { createMetaTitle } from "../../helpers/seo.helpers";
+import { heading, linkText, text } from "../../styles/text.styles";
+import { cn } from "../../helpers/cn";
+
+const now = new Date();
+const entries = (
+  await getCollection(
+    "writing",
+    ({ data }) =>
+      data.status === "published" &&
+      data.publishedAt !== undefined &&
+      data.publishedAt <= now,
+  )
+).sort((a, b) => b.data.publishedAt!.getTime() - a.data.publishedAt!.getTime());
+
+const description =
+  "Notes and essays on design, technology, and the things I’m learning.";
+const dateFormat = new Intl.DateTimeFormat("en", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
+---
+
+<Layout title={createMetaTitle("Writing")} description={description}>
+  <Main>
+    <PageHero title="Writing" description={description} />
+    {entries.length ? (
+      <ul class="grid gap-8">
+        {entries.map((entry) => (
+          <li class="grid gap-2">
+            <time
+              class={text({ size: "sm", color: "secondary" })}
+              datetime={entry.data.publishedAt!.toISOString()}
+            >
+              {dateFormat.format(entry.data.publishedAt!)}
+            </time>
+            <h2 class={heading({ level: "h3", weight: "medium" })}>
+              <a
+                class={linkText({ color: "primary" })}
+                href={`/writing/${entry.id}`}
+              >
+                {entry.data.title}
+              </a>
+            </h2>
+            <p
+              class={cn(text({ color: "secondary" }), "max-w-2xl text-pretty")}
+            >
+              {entry.data.description}
+            </p>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class={text({ color: "secondary" })}>New writing is on the way.</p>
+    )}
+  </Main>
+</Layout>

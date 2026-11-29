@@ -1,7 +1,13 @@
 {
   "editor.formatOnSave": true,
+  "github.copilot.inlineSuggest.enable": false,
   "[astro]": {
     "editor.defaultFormatter": "astro-build.astro-vscode",
     "editor.formatOnSave": true
+  },
+  "[mdx]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.wordWrap": "on"
   }
 }
