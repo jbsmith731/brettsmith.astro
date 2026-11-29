@@ -3,7 +3,7 @@ import "../styles/global.css";
 import uncutSans from "../assets/fonts/UncutSans-Variable.woff2";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { TITLE, DESCRIPTION } from "../constants/seo.constants";
+import { TITLE, DESCRIPTION, SOCIAL_LINKS } from "../constants/seo.constants";
 
 interface Props {
   title?: string;
@@ -24,6 +24,27 @@ const {
 } = Astro.props;
 const absoluteUrl = (path: string) =>
   new URL(path, Astro.site ?? Astro.url).toString();
+const canonicalUrl = absoluteUrl(meta.canonicalUrl ?? Astro.url.pathname);
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${Astro.site}#website`,
+      url: Astro.site,
+      name: TITLE,
+      description: DESCRIPTION,
+      inLanguage: "en",
+    },
+    {
+      "@type": "Person",
+      "@id": `${Astro.site}#person`,
+      name: "Brett Smith",
+      url: Astro.site,
+      sameAs: SOCIAL_LINKS.map(({ url }) => url),
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -39,18 +60,17 @@ const absoluteUrl = (path: string) =>
       crossorigin
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+    <meta name="googlebot" content={noindex ? "noindex, nofollow" : "index, follow"} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {meta.canonicalUrl && (
-      <link rel="canonical" href={absoluteUrl(meta.canonicalUrl)} />
-    )}
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:site_name" content={TITLE} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:type" content={meta.type ?? "website"} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    {meta.canonicalUrl && (
-      <meta property="og:url" content={absoluteUrl(meta.canonicalUrl)} />
-    )}
+    <meta property="og:url" content={canonicalUrl} />
     {meta.image && (
       <meta property="og:image" content={absoluteUrl(meta.image)} />
     )}
@@ -63,6 +83,7 @@ const absoluteUrl = (path: string) =>
     {meta.image && (
       <meta name="twitter:image" content={absoluteUrl(meta.image)} />
     )}
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body class="root grid min-h-dvh grid-rows-[auto_1fr_auto] bg-surface text-text-primary">
     <Header />
