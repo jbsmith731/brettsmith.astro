@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "og:image": "node .agents/skills/publish-prep/scripts/generate-og-image.mjs",
     "deploy": "wrangler deploy",
     "preview": "astro preview",
     "astro": "astro",
@@ -18,9 +19,11 @@
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/mdx": "^8.1.6",
+    "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
     "cva": "npm:class-variance-authority@^0.7.1",
+    "satori": "^0.63.2",
     "tailwind-merge": "^3.7.1",
     "tailwindcss": "^4.3.5"
   },

@@ -9,13 +9,21 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  meta?: {
+    canonicalUrl?: string;
+    image?: string;
+    type?: "website" | "article";
+  };
 }
 
 const {
   title = TITLE,
   description = DESCRIPTION,
   noindex = false,
+  meta = {},
 } = Astro.props;
+const absoluteUrl = (path: string) =>
+  new URL(path, Astro.site ?? Astro.url).toString();
 ---
 
 <!doctype html>
@@ -34,6 +42,27 @@ const {
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
     <meta name="description" content={description} />
+    {meta.canonicalUrl && (
+      <link rel="canonical" href={absoluteUrl(meta.canonicalUrl)} />
+    )}
+    <meta property="og:type" content={meta.type ?? "website"} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {meta.canonicalUrl && (
+      <meta property="og:url" content={absoluteUrl(meta.canonicalUrl)} />
+    )}
+    {meta.image && (
+      <meta property="og:image" content={absoluteUrl(meta.image)} />
+    )}
+    <meta
+      name="twitter:card"
+      content={meta.image ? "summary_large_image" : "summary"}
+    />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {meta.image && (
+      <meta name="twitter:image" content={absoluteUrl(meta.image)} />
+    )}
   </head>
   <body class="root grid min-h-dvh grid-rows-[auto_1fr_auto] bg-surface text-text-primary">
     <Header />

@@ -9,13 +9,14 @@ import "../../styles/prose.css";
 
 export async function getStaticPaths() {
   const now = new Date();
-  const includeDrafts = import.meta.env.MODE !== "production";
+  const isDevelopment = import.meta.env.MODE === "development";
   const entries = await getCollection(
     "writing",
     ({ data }) =>
-      (includeDrafts || data.status === "published") &&
-      data.publishedAt !== undefined &&
-      data.publishedAt <= now,
+      isDevelopment ||
+      (data.status === "published" &&
+        data.publishedAt !== undefined &&
+        data.publishedAt <= now),
   );
   return entries.map((entry) => ({
     params: { slug: entry.id },
@@ -34,6 +35,17 @@ const dateFormat = new Intl.DateTimeFormat("en", {
 <Layout
   title={createMetaTitle(entry.data.title)}
   description={entry.data.description}
+  meta={{
+    image: `/og/writing/${entry.id}.png`,
+    canonicalUrl: `/writing/${entry.id}`,
+    type: "article",
+  }}
+  noindex={
+    import.meta.env.MODE === "development" ||
+    entry.data.status !== "published" ||
+    !entry.data.publishedAt ||
+    entry.data.publishedAt > new Date()
+  }
 >
   <Main>
     <article class="mx-auto max-w-3xl">
