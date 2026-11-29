@@ -10,7 +10,7 @@ import { createMetaTitle } from "../helpers/seo.helpers";
 import { heading, text } from "../styles/text.styles";
 
 const description =
-  "A shelf of books I’m reading, have read, and plan to read.";
+  "A collection of books I’m reading, intend to read, and have read.";
 const booksByYear = books as BooksByYear;
 const years = Object.keys(booksByYear).sort((a, b) => Number(b) - Number(a));
 const statusLabel: Record<ReadingStatus, string> = {
@@ -36,10 +36,7 @@ const statusStyles = cva(
 
 <Layout title={createMetaTitle("Reading")} description={description}>
   <Main>
-    <PageHero
-      title="Reading"
-      description="A small shelf of things I've read, am reading, and want to get to."
-    />
+    <PageHero title="Reading" description={description} />
 
     <div class="grid gap-12 md:gap-16">
       {years.map((year) => {
