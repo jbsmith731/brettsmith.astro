@@ -201,7 +201,7 @@ const fontCards = [
         </div>
         <div class="grid gap-8 border-y border-border-soft py-7 md:grid-cols-2 md:gap-10">
           {fontCards.map((font) => (
-            <article class="grid content-start gap-5">
+            <article class={cn("grid content-start", "gap-5")}>
               <div class="grid gap-3">
                 <p class={cn(label, text({ size: "xs", color: "secondary" }))}>
                   {font.role}
@@ -327,7 +327,7 @@ const fontCards = [
         </div>
         <div class="divide-y divide-border-soft border-y border-border-soft">
           {palettes.map((palette) => (
-            <article class="py-7 first:pt-6">
+            <article class={cn("py-7", "first:pt-6")}>
               <div class="mb-5 grid gap-1.5">
                 <h3 class={text({ size: "default", weight: "medium" })}>
                   {palette.name}
@@ -367,7 +367,13 @@ const fontCards = [
         </div>
         <div class="grid sm:grid-cols-2 sm:gap-x-8">
           {semanticColors.map(({ name, token, palette, usage }) => (
-            <article class="grid content-start gap-3 border-b border-border-soft py-5 last:border-b-0 sm:[&:nth-last-child(-n+2)]:border-b-0">
+            <article
+              class={cn(
+                "grid content-start gap-3",
+                "border-b border-border-soft py-5 last:border-b-0",
+                "sm:nth-last-[-n+2]:border-b-0",
+              )}
+            >
               <div class="flex items-start gap-4">
                 <div
                   class="size-14 shrink-0 rounded-xl border border-black/10"

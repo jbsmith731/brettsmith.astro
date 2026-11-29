@@ -1,5 +1,10 @@
 [
   {
+    "title": "Floorplan",
+    "url": "https://github.com/haydenschmitty/floorplan",
+    "description": "An interactive, plain-English map of a codebase that shows how its parts fit together, generated with Claude or Codex."
+  },
+  {
     "title": "Emil Kowalski",
     "url": "https://emilkowal.ski/",
     "description": "Portfolio and writing by design engineer Emil Kowalski, featuring product work, UI projects, and articles on animation and interface design."
