@@ -2,10 +2,12 @@
 
 @font-face {
   font-family: "Uncut Sans";
-  src: url("../assets/fonts/UncutSans-Variable.woff2") format("woff2");
+  src: url("../assets/fonts/UncutSans-Latin-Variable.woff2") format("woff2");
   font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
+  font-weight: 300 700;
+  unicode-range:
+    U+0000-00FF, U+0100-024F, U+1E00-1EFF, U+2000-206F, U+20A0-20CF, U+2122,
+    U+2190-21FF;
 }
 
 @theme {
@@ -118,4 +120,3 @@ button {
   @apply mx-auto max-w-none;
   width: min(theme(maxWidth.3xl), 100vw - theme(spacing.10));
 }
-
