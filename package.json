@@ -10,6 +10,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "og:image": "node .agents/skills/publish-prep/scripts/generate-og-image.mjs",
+    "test:typescale": "node --test scripts/typescale.test.mjs",
     "deploy": "wrangler deploy",
     "preview": "astro preview",
     "astro": "astro",
@@ -32,6 +33,7 @@
     "@types/node": "^24.19.2",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
+    "vitest": "^5.1.2",
     "wrangler": "^4.167.0"
   }
 }

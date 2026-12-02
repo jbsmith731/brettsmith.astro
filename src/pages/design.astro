@@ -51,37 +51,37 @@ const typeSamples = [
   {
     name: "Heading 1",
     level: "h1",
-    detail: "30 / 1.1 → 48 / 1.05 · 400",
+    detail: "30 / 1.1 → 36 / 1.05 · 400",
     sample: "Thoughtful software, made well.",
   },
   {
     name: "Heading 2",
     level: "h2",
-    detail: "30 / 1.1 → 36 / 1.1 · 400",
+    detail: "24 / 1.1 → 30 / 1.1 · 400",
     sample: "A clear point of view.",
   },
   {
     name: "Heading 3",
     level: "h3",
-    detail: "30 / 1.1 · 500",
+    detail: "20 / 1.1 → 24 / 1.1 · 500",
     sample: "Details make the difference.",
   },
   {
     name: "Heading 4",
     level: "h4",
-    detail: "24 / 1.15 · 500",
+    detail: "18 / 1.15 → 20 / 1.15 · 500",
     sample: "Built for people.",
   },
   {
     name: "Heading 5",
     level: "h5",
-    detail: "20 / 1.25 · 500",
+    detail: "16 / 1.25 → 18 / 1.25 · 500",
     sample: "Good work starts with clarity.",
   },
   {
     name: "Heading 6",
     level: "h6",
-    detail: "16 / 1.25 · 500",
+    detail: "14 / 1.4 → 16 / 1.25 · 600",
     sample: "A useful detail.",
   },
   {
@@ -194,7 +194,7 @@ const fontCards = [
           <p class={eyebrow}>Typography</p>
           <h2
             id="type-title"
-            class={heading({ level: "h4", weight: "medium" })}
+            class={heading({ level: "h3", weight: "medium" })}
           >
             Two typefaces, one clear voice.
           </h2>
@@ -208,7 +208,7 @@ const fontCards = [
                 </p>
                 <h3
                   class={cn(
-                    heading({ level: "h3", weight: "medium" }),
+                    heading({ level: "h2", weight: "medium" }),
                     font.mono && "font-mono",
                   )}
                 >
@@ -315,7 +315,7 @@ const fontCards = [
           <p class={eyebrow}>Color</p>
           <h2
             id="colors-title"
-            class={heading({ level: "h4", weight: "medium" })}
+            class={heading({ level: "h3", weight: "medium" })}
           >
             A little color goes a long way.
           </h2>
@@ -379,7 +379,7 @@ const fontCards = [
                   class="size-14 shrink-0 rounded-xl border border-black/10"
                   style={`background:var(${token})`}
                   aria-hidden="true"
-                ></div>
+                />
                 <div>
                   <h3 class={text({ size: "lg", weight: "medium" })}>{name}</h3>
                   <p class={text({ size: "sm", color: "secondary" })}>

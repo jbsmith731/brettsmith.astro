@@ -18,41 +18,47 @@
   font-weight: 400;
 }
 .prose :where(h2) {
-  font-size: var(--text-3xl);
+  font-size: var(--text-2xl);
   line-height: 1.1;
   font-weight: 400;
 }
 .prose :where(h3) {
-  font-size: var(--text-3xl);
+  font-size: var(--text-xl);
   line-height: 1.1;
   font-weight: 500;
 }
 .prose :where(h4) {
-  font-size: var(--text-2xl);
+  font-size: var(--text-lg);
   line-height: 1.15;
   font-weight: 500;
 }
 .prose :where(h5) {
-  font-size: var(--text-xl);
+  font-size: var(--text-base);
   line-height: var(--leading-tight);
   font-weight: 500;
 }
 .prose :where(h6) {
   font-size: var(--text-base);
-  line-height: 1.4;
+  line-height: var(--leading-tight);
   font-weight: 600;
 }
 
 @media (min-width: 48rem) {
   .prose :where(h1) {
-    font-size: var(--text-5xl);
+    font-size: var(--text-4xl);
     line-height: 1.05;
   }
   .prose :where(h2) {
-    font-size: var(--text-4xl);
+    font-size: var(--text-3xl);
   }
-  .prose :where(h6) {
-    line-height: var(--leading-tight);
+  .prose :where(h3) {
+    font-size: var(--text-2xl);
+  }
+  .prose :where(h4) {
+    font-size: var(--text-xl);
+  }
+  .prose :where(h5) {
+    font-size: var(--text-lg);
   }
 }
 
@@ -69,13 +75,13 @@
   margin-block-start: 2em;
 }
 .prose :where(h1, h2, h3, h4, h5, h6) + :where(*) {
-  margin-block-start: 0.5em;
+  margin-block-start: 0.75em;
 }
 .prose :where(*) + :where(h1, h2, h3, h4, h5, h6) {
-  margin-block-start: 1em;
+  margin-block-start: 1.25em;
 }
 .prose :where(h1, h2, h3, h4, h5, h6) + :where(h1, h2, h3, h4, h5, h6) {
-  margin-block-start: 0.75em;
+  margin-block-start: 1em;
 }
 
 .prose :where(a) {

@@ -30,12 +30,12 @@ export type TextVariants = VariantProps<typeof text>;
 export const heading = cva("tracking-tight", {
   variants: {
     level: {
-      h1: "text-3xl md:text-5xl leading-[1.1] md:leading-[1.05] font-normal",
-      h2: "text-3xl md:text-4xl leading-[1.1] font-normal",
-      h3: "text-3xl leading-[1.1] font-medium",
-      h4: "text-2xl leading-[1.15] font-medium",
-      h5: "text-xl leading-tight font-medium",
-      h6: "text-base md:leading-tight font-semibold",
+      h1: "text-3xl leading-[1.1] md:text-4xl md:leading-[1.05] font-normal",
+      h2: "text-2xl leading-[1.1] md:text-3xl font-normal",
+      h3: "text-xl leading-[1.1] md:text-2xl font-medium",
+      h4: "text-lg leading-[1.15] md:text-xl font-medium",
+      h5: "text-base leading-tight md:text-lg font-medium",
+      h6: "text-base leading-tight font-semibold",
     },
     weight: {
       regular: "font-normal",
