@@ -25,7 +25,7 @@ Inspect the candidate JSON and verify the edition before using it. The helpers d
 
 ## Record shape
 
-Each year group contains records with this shape, omitting unknown optional properties. Keep author and genre/category values as arrays. Keep provider terms as returned and record their sources rather than silently translating them.
+Each year group contains records with this shape, omitting unknown optional properties. Keep author and genre/category values as arrays. Normalize genre/category casing to title case when saving, including multiword and hyphenated terms (for example, `science fantasy` becomes `Science Fantasy` and `cyber-crime` becomes `Cyber-Crime`). Preserve established stylized capitalization such as `LitRPG`. Keep the source terms and their meaning; do not silently translate them, and record their sources.
 
 ```json
 {

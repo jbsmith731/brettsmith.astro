@@ -1,10 +1,313 @@
 {
+  "2025": [
+    {
+      "title": "Endurance",
+      "subtitle": "Shackleton's Incredible Voyage",
+      "authors": [
+        "Alfred Lansing"
+      ],
+      "genres": [
+        "History",
+        "Biography & Autobiography",
+        "Adventure"
+      ],
+      "description": "In 1914, Ernest Shackleton set out to cross Antarctica. When the Endurance became trapped and was crushed by ice, Shackleton and his crew faced an extraordinary struggle to survive and reach safety.",
+      "identifiers": {
+        "isbn10": "0465058795",
+        "isbn13": "9780465058792"
+      },
+      "publication": {
+        "publisher": "Basic Books",
+        "date": "Apr 29, 2014",
+        "format": "ebook",
+        "pages": 416,
+        "language": "eng"
+      },
+      "status": "complete",
+      "cover": {
+        "path": "/books/9780465058792.jpg",
+        "sourceUrl": "https://covers.openlibrary.org/b/isbn/9780465058792-L.jpg",
+        "source": "Open Library"
+      },
+      "sources": [
+        {
+          "provider": "Google Books",
+          "url": "https://books.google.com/books?id=R1o4DgAAQBAJ"
+        },
+        {
+          "provider": "Hachette Book Group",
+          "url": "https://www.hachettebookgroup.com/titles/alfred-lansing/endurance/9780465058792/?lens=basic-books"
+        }
+      ],
+      "retrievedAt": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "title": "American Kingpin",
+      "subtitle": "The Epic Hunt for the Criminal Mastermind Behind the Silk Road",
+      "authors": [
+        "Nick Bilton"
+      ],
+      "genres": [
+        "Biography & Memoir",
+        "True Crime",
+        "Electronic Commerce"
+      ],
+      "description": "The true story of the man behind the Silk Road, an online marketplace for drugs and other illicit goods, and the investigation that brought his billion-dollar operation down.",
+      "identifiers": {
+        "isbn10": "0698405730",
+        "isbn13": "9780698405738"
+      },
+      "publication": {
+        "publisher": "Portfolio",
+        "date": "May 2, 2017",
+        "format": "ebook",
+        "pages": 304,
+        "language": "eng"
+      },
+      "status": "complete",
+      "cover": {
+        "path": "/books/9780698405738.jpg",
+        "sourceUrl": "https://covers.openlibrary.org/b/isbn/9780698405738-L.jpg",
+        "source": "Open Library"
+      },
+      "sources": [
+        {
+          "provider": "Kobo",
+          "url": "https://www.kobo.com/ww/en/ebook/american-kingpin"
+        },
+        {
+          "provider": "CampusBooks",
+          "url": "https://www.campusbooks.com/books/9780698405738-american-kingpin"
+        }
+      ],
+      "retrievedAt": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "title": "The Terminal List",
+      "subtitle": "A Thriller",
+      "authors": [
+        "Jack Carr"
+      ],
+      "genres": [
+        "Thrillers",
+        "Political Thriller",
+        "Suspense"
+      ],
+      "description": "After a catastrophic ambush kills his team and a conspiracy takes his family, Navy SEAL James Reece uses his combat training to pursue those responsible, reaching into the highest levels of government.",
+      "identifiers": {
+        "isbn10": "1501180819",
+        "isbn13": "9781501180811"
+      },
+      "publication": {
+        "publisher": "Atria/Emily Bestler Books",
+        "date": "March 6, 2018",
+        "format": "hardcover",
+        "pages": 408,
+        "language": "eng",
+        "series": "Terminal List",
+        "seriesNumber": "1"
+      },
+      "status": "complete",
+      "cover": {
+        "path": "/books/9781501180811.jpg",
+        "sourceUrl": "https://books.google.com/books/content?id=0BwyDwAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "source": "Google Books"
+      },
+      "sources": [
+        {
+          "provider": "Wasatch County Library",
+          "url": "https://catalog.wake.gov/GroupedWork/25b5c52e-3485-97e1-67d6-c0b368f3c2ca/Home?page=&recordIndex=19&searchId="
+        },
+        {
+          "provider": "The Nile",
+          "url": "https://www.thenile.com.au/books/jack-carr/the-terminal-list/9781501180811"
+        }
+      ],
+      "retrievedAt": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "title": "Artemis",
+      "subtitle": "A Novel",
+      "authors": [
+        "Andy Weir"
+      ],
+      "genres": [
+        "Science Fiction",
+        "Action & Adventure",
+        "Hard Science Fiction",
+        "Thriller",
+        "Suspense"
+      ],
+      "description": "Jasmine Bashara takes a lucrative job in Artemis, humanity's first lunar city, but the planned heist draws her into a dangerous conspiracy over control of the settlement.",
+      "identifiers": {
+        "isbn10": "0553448145",
+        "isbn13": "9780553448146"
+      },
+      "publication": {
+        "publisher": "Random House Publishing Group",
+        "date": "July 3, 2018",
+        "format": "paperback",
+        "pages": 368,
+        "language": "eng"
+      },
+      "status": "complete",
+      "cover": {
+        "path": "/books/9780553448146.jpg",
+        "sourceUrl": "https://books.google.com/books/content?id=o6leDwAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "source": "Google Books"
+      },
+      "sources": [
+        {
+          "provider": "Google Books",
+          "url": "https://books.google.com/books/about/Artemis.html?id=o6leDwAAQBAJ"
+        },
+        {
+          "provider": "Booksplease",
+          "url": "https://booksplea.se/artemis-by-andy-weir/"
+        }
+      ],
+      "retrievedAt": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "title": "On Target",
+      "authors": [
+        "Mark Greaney"
+      ],
+      "genres": [
+        "Thrillers",
+        "Espionage",
+        "Action & Adventure",
+        "Political Thriller"
+      ],
+      "description": "When a presumed-dead comrade returns, assassin Court Gentry is forced into a nearly impossible kidnapping mission and sent back to the CIA team that betrayed him.",
+      "identifiers": {
+        "isbn10": "0515148458",
+        "isbn13": "9780515148459"
+      },
+      "publication": {
+        "publisher": "Jove Books",
+        "date": "September 28, 2010",
+        "format": "paperback",
+        "pages": 544,
+        "language": "eng",
+        "series": "Gray Man",
+        "seriesNumber": "2"
+      },
+      "status": "complete",
+      "cover": {
+        "path": "/books/9780515148459.jpg",
+        "sourceUrl": "https://books.google.com/books/content?id=vt2NEAAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "source": "Google Books"
+      },
+      "sources": [
+        {
+          "provider": "Google Books",
+          "url": "https://books.google.com/books/about/On_Target.html?id=vt2NEAAAQBAJ"
+        },
+        {
+          "provider": "Fresh Fiction",
+          "url": "https://freshfiction.com/book.php?id=41414"
+        }
+      ],
+      "retrievedAt": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "title": "Band of Brothers",
+      "subtitle": "E Company, 506th Regiment, 101st Airborne from Normandy to Hitler's Eagle's Nest",
+      "authors": [
+        "Stephen E. Ambrose"
+      ],
+      "genres": [
+        "History",
+        "Military",
+        "World War II"
+      ],
+      "description": "Stephen E. Ambrose follows Easy Company, 506th Parachute Infantry Regiment, from its training in 1942 through its campaigns in Europe and the end of the war in 1945.",
+      "identifiers": {
+        "isbn10": "0743216385",
+        "isbn13": "9780743216388"
+      },
+      "publication": {
+        "publisher": "Simon & Schuster",
+        "date": "June 1, 2001",
+        "format": "hardcover",
+        "pages": 336,
+        "language": "eng",
+        "series": "S & S Classic Edition"
+      },
+      "status": "complete",
+      "cover": {
+        "path": "/books/9780743216388.jpg",
+        "sourceUrl": "https://books.google.com/books/content?id=9VzDmAEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "source": "Google Books"
+      },
+      "sources": [
+        {
+          "provider": "Google Books",
+          "url": "https://books.google.com/books?id=9VzDmAEACAAJ"
+        },
+        {
+          "provider": "Simon & Schuster",
+          "url": "https://www.simonandschuster.biz/books/Band-of-Brothers/Stephen-E-Ambrose/9780743216388"
+        }
+      ],
+      "retrievedAt": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "title": "Project Hail Mary",
+      "subtitle": "A Novel",
+      "authors": [
+        "Andy Weir"
+      ],
+      "genres": [
+        "Science Fiction",
+        "Action & Adventure",
+        "Hard Science Fiction",
+        "Thriller"
+      ],
+      "description": "Ryland Grace wakes alone on a spacecraft with no memory of his mission. As he pieces together the science behind an extinction-level threat, he must find a way to save Earth from millions of miles away.",
+      "identifiers": {
+        "isbn10": "0593135202",
+        "isbn13": "9780593135204"
+      },
+      "publication": {
+        "publisher": "Ballantine Books",
+        "date": "May 4, 2021",
+        "format": "hardcover",
+        "pages": 496,
+        "language": "eng"
+      },
+      "status": "complete",
+      "cover": {
+        "path": "/books/9780593135204.jpg",
+        "sourceUrl": "https://books.google.com/books/content?id=nxyOEAAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+        "source": "Google Books"
+      },
+      "sources": [
+        {
+          "provider": "Google Books",
+          "url": "https://books.google.com/books?vid=ISBN9780593135204"
+        },
+        {
+          "provider": "VitalSource",
+          "url": "https://www.vitalsource.com/en-ca/products/project-hail-mary-andy-weir-v9780593135211"
+        }
+      ],
+      "retrievedAt": "2026-12-10T00:00:00.000Z"
+    }
+  ],
   "2026": [
     {
       "title": "Dark Wire",
       "subtitle": "The Incredible True Story of the Largest Sting Operation Ever",
-      "authors": ["Joseph Cox"],
-      "genres": ["Law Enforcement", "Security", "True Crime"],
+      "authors": [
+        "Joseph Cox"
+      ],
+      "genres": [
+        "Law Enforcement",
+        "Security",
+        "True Crime"
+      ],
       "description": "The inside story of a global law-enforcement sting in which the FBI created a technology company to wiretap criminal networks. Drawing on the people involved, Joseph Cox reveals the scale and stakes of the operation.",
       "identifiers": {
         "isbn10": "1541702719",
@@ -24,16 +327,27 @@
         "source": "Google Books"
       },
       "sources": [
-        { "provider": "Google Books", "url": "https://books.google.com/books/about/Dark_Wire.html?id=L9faEAAAQBAJ" },
-        { "provider": "Kobo", "url": "https://www.kobo.com/us/en/ebook/dark-wire" }
+        {
+          "provider": "Google Books",
+          "url": "https://books.google.com/books/about/Dark_Wire.html?id=L9faEAAAQBAJ"
+        },
+        {
+          "provider": "Kobo",
+          "url": "https://www.kobo.com/us/en/ebook/dark-wire"
+        }
       ],
       "retrievedAt": "2026-11-22T00:00:00.000Z"
     },
     {
       "title": "Carl’s Doomsday Scenario",
       "subtitle": "Dungeon Crawler Carl Book 2",
-      "authors": ["Matt Dinniman"],
-      "genres": ["LitRPG", "science fantasy"],
+      "authors": [
+        "Matt Dinniman"
+      ],
+      "genres": [
+        "LitRPG",
+        "Science Fantasy"
+      ],
       "description": "The dungeon grows more dangerous as Carl and Princess Donut fight to survive the Over City, a ruined metropolis full of deadly threats and mysteries.",
       "publication": {
         "publisher": "Dandy House",
@@ -48,15 +362,23 @@
         "source": "Open Library"
       },
       "sources": [
-        { "provider": "Open Library", "url": "https://openlibrary.org/books/OL33026470M/Carl%E2%80%99s_Doomsday_Scenario" }
+        {
+          "provider": "Open Library",
+          "url": "https://openlibrary.org/books/OL33026470M/Carl%E2%80%99s_Doomsday_Scenario"
+        }
       ],
       "retrievedAt": "2026-11-22T00:00:00.000Z"
     },
     {
       "title": "Dungeon Crawler Carl",
       "subtitle": "Dungeon Crawler Carl Book 1",
-      "authors": ["Matt Dinniman"],
-      "genres": ["LitRPG", "science fantasy"],
+      "authors": [
+        "Matt Dinniman"
+      ],
+      "genres": [
+        "LitRPG",
+        "Science Fantasy"
+      ],
       "description": "After an alien invasion destroys civilization, Carl and his ex-girlfriend’s cat, Princess Donut, must survive a trap-filled dungeon built for an intergalactic game show.",
       "identifiers": {
         "asin": "B08BKGYQXW"
@@ -75,15 +397,24 @@
         "source": "Open Library"
       },
       "sources": [
-        { "provider": "Open Library", "url": "https://openlibrary.org/books/OL32618729M/Dungeon_Crawler_Carl" }
+        {
+          "provider": "Open Library",
+          "url": "https://openlibrary.org/books/OL32618729M/Dungeon_Crawler_Carl"
+        }
       ],
       "retrievedAt": "2026-11-22T00:00:00.000Z"
     },
     {
       "title": "This Is How They Tell Me the World Ends",
       "subtitle": "The Cyberweapons Arms Race",
-      "authors": ["Nicole Perlroth"],
-      "genres": ["Political Science", "International Relations", "Arms Control"],
+      "authors": [
+        "Nicole Perlroth"
+      ],
+      "genres": [
+        "Political Science",
+        "International Relations",
+        "Arms Control"
+      ],
       "description": "Filled with spies, hackers, arms dealers, and a few unsung heroes, this is an account of the cyberweapons market and the global cyber arms race. Based on years of reporting and hundreds of interviews, Nicole Perlroth examines the market and the threat it poses.",
       "identifiers": {
         "isbn10": "1635576067",
@@ -103,16 +434,31 @@
         "source": "Google Books"
       },
       "sources": [
-        { "provider": "Google Books", "url": "https://books.google.com/books/about/This_Is_How_They_Tell_Me_the_World_Ends.html?id=6H_dDwAAQBAJ" },
-        { "provider": "Bloomsbury", "url": "https://www.bloomsbury.com/us/this-is-how-they-tell-me-the-world-ends-9781635576061/" }
+        {
+          "provider": "Google Books",
+          "url": "https://books.google.com/books/about/This_Is_How_They_Tell_Me_the_World_Ends.html?id=6H_dDwAAQBAJ"
+        },
+        {
+          "provider": "Bloomsbury",
+          "url": "https://www.bloomsbury.com/us/this-is-how-they-tell-me-the-world-ends-9781635576061/"
+        }
       ],
       "retrievedAt": "2026-11-22T00:00:00.000Z"
     },
     {
       "title": "Tracers in the Dark",
       "subtitle": "The Global Hunt for the Crime Lords of Cryptocurrency",
-      "authors": ["Andy Greenberg"],
-      "genres": ["cryptocurrency", "cyber-crime", "black markets", "law enforcement", "technology", "computers"],
+      "authors": [
+        "Andy Greenberg"
+      ],
+      "genres": [
+        "Cryptocurrency",
+        "Cyber-Crime",
+        "Black Markets",
+        "Law Enforcement",
+        "Technology",
+        "Computers"
+      ],
       "description": "With unprecedented access to major players in federal law enforcement and private industry, cybersecurity reporter Andy Greenberg tells the story of criminal empires built and dismantled through cryptocurrency tracing.",
       "identifiers": {
         "isbn10": "0385548109",
@@ -131,8 +477,14 @@
         "source": "Open Library"
       },
       "sources": [
-        { "provider": "Open Library", "url": "https://openlibrary.org/books/OL38060661M/Tracers_in_the_Dark" },
-        { "provider": "VitalSource", "url": "https://www.vitalsource.com/products/tracers-in-the-dark-andy-greenberg-v9780385548106" }
+        {
+          "provider": "Open Library",
+          "url": "https://openlibrary.org/books/OL38060661M/Tracers_in_the_Dark"
+        },
+        {
+          "provider": "VitalSource",
+          "url": "https://www.vitalsource.com/products/tracers-in-the-dark-andy-greenberg-v9780385548106"
+        }
       ],
       "retrievedAt": "2026-11-22T00:00:00.000Z"
     }
