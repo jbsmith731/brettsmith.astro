@@ -1,0 +1,38 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { cn } from "../helpers/cn";
+import { text } from "../styles/text.styles";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption: string;
+  border?: boolean;
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  caption,
+  border = false,
+  class: className,
+} = Astro.props;
+---
+
+<figure class={cn("my-8 grid justify-items-center gap-3", className)}>
+  <Image
+    src={src}
+    alt={alt}
+    format="webp"
+    quality={85}
+    class={cn(
+      "max-h-168 w-auto max-w-full rounded-xl",
+      border && "border border-border-soft",
+    )}
+  />
+  <figcaption class={cn(text({ size: "sm", color: "secondary" }), "text-center leading-snug")}>
+    {caption}
+  </figcaption>
+</figure>

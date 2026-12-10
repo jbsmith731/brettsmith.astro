@@ -8,15 +8,15 @@ import { heading, linkText, text } from "../../styles/text.styles";
 import { cn } from "../../helpers/cn";
 
 const now = new Date();
-const entries = (
-  await getCollection(
-    "writing",
-    ({ data }) =>
-      data.status === "published" &&
-      data.publishedAt !== undefined &&
-      data.publishedAt <= now,
-  )
-).sort((a, b) => b.data.publishedAt!.getTime() - a.data.publishedAt!.getTime());
+const entries = (await getCollection("writing", ({ data }) =>
+  data.status === "published"
+    ? data.publishedAt !== undefined && data.publishedAt <= now
+    : import.meta.env.DEV,
+)).sort((a, b) => {
+  const aDate = a.data.publishedAt?.getTime() ?? 0;
+  const bDate = b.data.publishedAt?.getTime() ?? 0;
+  return bDate - aDate;
+});
 
 const description =
   "Notes and essays on design, technology, and the things I’m learning.";
@@ -33,12 +33,14 @@ const dateFormat = new Intl.DateTimeFormat("en", {
       <ul class="grid gap-8">
         {entries.map((entry) => (
           <li class="grid gap-2">
-            <time
-              class={text({ size: "sm", color: "secondary" })}
-              datetime={entry.data.publishedAt!.toISOString()}
-            >
-              {dateFormat.format(entry.data.publishedAt!)}
-            </time>
+            {entry.data.publishedAt && (
+              <time
+                class={text({ size: "sm", color: "secondary" })}
+                datetime={entry.data.publishedAt.toISOString()}
+              >
+                {dateFormat.format(entry.data.publishedAt)}
+              </time>
+            )}
             <h2 class={heading({ level: "h3" })}>
               <a
                 class={linkText({ color: "primary" })}
@@ -46,6 +48,16 @@ const dateFormat = new Intl.DateTimeFormat("en", {
               >
                 {entry.data.title}
               </a>
+              {entry.data.status === "draft" && (
+                <span
+                  class={cn(
+                    text({ size: "xs", color: "secondary" }),
+                    "ml-2 rounded border px-1.5 py-0.5 align-middle",
+                  )}
+                >
+                  Draft
+                </span>
+              )}
             </h2>
             <p
               class={cn(text({ color: "secondary" }), "max-w-2xl text-pretty")}

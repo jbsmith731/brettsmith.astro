@@ -1,0 +1,65 @@
+---
+title: The tradeoffs of replacing a native date input
+description: A native date input worked, but its picker made birth years frustrating to enter. A custom replacement met the interaction and design needs, at the cost of added code and ongoing accessibility and maintenance work.
+lead: HTML and browsers give us so much functionality out of the box, so why do we choose to roll our own custom implementations?
+status: draft
+publishedAt: 2026-12-29
+tags: []
+---
+
+import Figure from "../../components/Figure.astro";
+import nativeDateInput from "./native-date-input.png";
+
+Over a decade ago I was armed with the latest version of jQuery and I could copy and paste from Stack Overflow. I didn't know about accessibility, keyboard events, or any of that nonsense but I knew how to use jQuery's `toggleClass` function. Naturally, I decided I was too good of a developer to have to settle for the ugly native select so I made my own. Did it have a focus state? No. Did it update selections using arrow navigation? No. Did it work? Kind of.
+
+## Present day
+
+I was recently assigned a ticket to convert a birthdate form field from 3 separate inputs (month, day, year) into a single input (mm/dd/yyyy). I thought it was going to be simple. The API already stored the date in a single column so all I had to do was delete a bunch of code that changed that date to 3 form fields, drop a [native date input](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/date) in its place, and ship it.
+
+I shared the staging link and the feedback started rolling in. The native input wasn't well received. The input worked perfectly. The data made it to the API without issue. So what was the problem?
+
+The native date input opens a datepicker, and my team agreed it's a frustrating way to enter a birthdate. On iOS, users have to use the picker rather than type the date, which means scrolling through a long list of years to select a birth year. My team also disliked the styling and how little control we had over it.
+
+<Figure
+  src={nativeDateInput}
+  alt="Native datepicker displayed on an iPhone"
+  caption="Native HTML datepicker on iOS"
+  border
+/>
+
+The date input requirements seemed simple on the surface: allow users to type and enter their date of birth. But the more I dug in, the more complex they became:
+
+- Enter a date with the keyboard without a datepicker (calendar)
+- Ensure screen readers can identify each date segment and its value
+- Automatically insert `/` between the month, day, and year as users type
+- Retain the placeholder showing the expected format as users typed
+- Type without text jumping around due to the size of different characters/numbers (placeholders are characters)
+- Enter months and days as single digits or leading zeroes (e.g., 7 or 07)
+- Arrow or tap to navigate between date segments
+- Deleting from a segment should not affect others (e.g., deleting the month shouldn't break the year)
+
+Unsure of the best approach I consulted Codex and spent the better part of an afternoon trying to come up with a good solution. Finally I shared the MDN date input docs with Codex and said "make this." The result? 3 separate inputs styled to look like a single input with a myriad of spacing issues. Every fix surfaced another issue.
+
+I checked all of the usual suspects, including [ShadCN](https://ui.shadcn.com/), but came up with nothing. Later that night while working on this website it occurred to me that I hadn't checked React Aria and what do you know? They had [the exact thing for which I had been searching](https://react-aria.adobe.com/DateField): the ability to enter months and days as a single digit, full keyboard functionality, and the ability to navigate between segments.
+
+After working through all the requirements with Codex, the final component was a Frankenstein of the native HTML date input and the React Aria DateField. The end result that will be shipped to users looks nice and works well. But the question I can't help but keep asking myself is: was it worth it?
+
+## Why do we do this to ourselves?
+
+I spent 8 years working at an agency and the obvious answer there was "because it looks cooler." We could match any design one-to-one by building custom UI Elements instead of sticking to the defaults given to us by HTML and browsers. That brings us to the next reason... Browsers handle native HTML elements differently so building your own guarantees consistency across devices and browsers.
+
+Vanity aside, sometimes the native elements are missing functionality or similar to visual differences across browsers, they might not support them at all. One of the most common components that I choose to build on top of a library is the Combobox because its functionality doesn't exist natively.
+
+### We have tools. What's the problem?
+
+With AI tools and the combination of libraries like [Radix UI](https://www.radix-ui.com/), [Base UI](https://base-ui.com/), [React Aria](https://react-aria.adobe.com/), [Headless UI](https://headlessui.com/) the overhead for building custom UI components seems pretty small. What I discovered throughout this process proved to be the opposite.
+
+We use Base UI as the building blocks for our design system library and Base UI has no date input so I was left with the choice of adding a new dependency or writing new functionality. As I mentioned, I used Codex to duplicate the functionality I wanted by referencing the native date input and React Aria.
+
+My form now has an extra 300 or so lines of code to add a date input that could have been as simple as `<input type="date">`. On top of that my team and I are now responsible for ensuring the custom input is fully accessible and retains all of the keyboard events that we could have gotten for free. Now my team and I have the added overhead of maintaining this custom component over time.
+
+There's also something to be said about web standards and consistency. We're adding custom UI in an effort to make the lives of our users easier, but are we succeeding? The fact that you can visit 20 websites with different date inputs and they may behave 20 different ways is slightly concerning.
+
+## Was it worth it?
+
+I'm not sure. It's probably fine, it's just one of those philosophical questions you have to ask. Software development is all about tradeoffs and as software engineers we have to decide what tradeoffs are worth making. Only time will tell if the additional code, complexity, and responsibility for accessibility will be worth it. All applications have different requirements, whether they be visual, technical, or personal opinions and it's our job to take all of them into consideration to build something that everyone is happy with.
