@@ -1,5 +1,10 @@
 [
   {
+    "title": "Server Components Give You Optionality",
+    "url": "https://saewitz.com/server-components-give-you-optionality",
+    "description": "Explains how React Server Components let developers choose where and when components run, including server rendering, client interactivity, and static output."
+  },
+  {
     "title": "Floorplan",
     "url": "https://github.com/haydenschmitty/floorplan",
     "description": "An interactive, plain-English map of a codebase that shows how its parts fit together, generated with Claude or Codex."
