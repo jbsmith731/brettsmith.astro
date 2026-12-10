@@ -18,10 +18,14 @@ Article content goes here.
 
 Use `description` for the writing index and search result excerpt. Set `lead` if
 you want a different introduction beneath the title on the article page. Set
-`status` to `published` and choose a `publishedAt` date to publish. Drafts
-stay hidden from the writing index; outside production, their individual pages
-are available by URL. Entries with a future publish date stay hidden. Tags are
-available in the schema but are not displayed yet.
+`status` to `preview` to build a shareable page at
+`/writing/preview/<slug>` that is excluded from the writing index and marked
+`noindex`. Use this for feedback on drafts. Drafts and future dated posts are
+available at this preview URL. Set `status` to `published` and choose a
+`publishedAt` date; it appears in the writing index and gets its public URL
+once that date arrives. `noindex` discourages search engines from listing a
+page, but does not restrict access to anyone with its URL. Tags are available
+in the schema but are not displayed yet.
 
 ## Social preview images
 
@@ -35,3 +39,7 @@ The generator creates a minimal editorial title card using the site's fonts
 and colors. It writes `public/og/writing/<slug>.png`, the path used by the
 writing page's social metadata. Use `--force` only when you want to replace an
 existing image.
+
+Store images used by writing entries in the `images/` subdirectory, and import
+them from an entry with a relative path such as
+`import example from "./images/example.png";`.

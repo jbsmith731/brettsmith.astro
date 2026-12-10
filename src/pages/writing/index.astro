@@ -9,9 +9,9 @@ import { cn } from "../../helpers/cn";
 
 const now = new Date();
 const entries = (await getCollection("writing", ({ data }) =>
-  data.status === "published"
-    ? data.publishedAt !== undefined && data.publishedAt <= now
-    : import.meta.env.DEV,
+  data.status === "published" &&
+  data.publishedAt !== undefined &&
+  data.publishedAt <= now,
 )).sort((a, b) => {
   const aDate = a.data.publishedAt?.getTime() ?? 0;
   const bDate = b.data.publishedAt?.getTime() ?? 0;
@@ -48,20 +48,8 @@ const dateFormat = new Intl.DateTimeFormat("en", {
               >
                 {entry.data.title}
               </a>
-              {entry.data.status === "draft" && (
-                <span
-                  class={cn(
-                    text({ size: "xs", color: "secondary" }),
-                    "ml-2 rounded border px-1.5 py-0.5 align-middle",
-                  )}
-                >
-                  Draft
-                </span>
-              )}
             </h2>
-            <p
-              class={cn(text({ color: "secondary" }), "max-w-2xl text-pretty")}
-            >
+            <p class={cn(text({ color: "secondary" }), "max-w-2xl text-pretty")}>
               {entry.data.description}
             </p>
           </li>

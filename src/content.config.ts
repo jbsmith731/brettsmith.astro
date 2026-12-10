@@ -8,7 +8,7 @@ const writing = defineCollection({
     title: z.string(),
     description: z.string(),
     lead: z.string().optional(),
-    status: z.enum(["draft", "published"]).default("draft"),
+    status: z.enum(["draft", "preview", "published"]).default("draft"),
     publishedAt: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
   }),

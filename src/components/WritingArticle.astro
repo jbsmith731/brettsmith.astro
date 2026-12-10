@@ -1,0 +1,56 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import Main from "./Main.astro";
+import { heading, linkText, text } from "../styles/text.styles";
+import { cn } from "../helpers/cn";
+import "../styles/prose.css";
+
+interface Props {
+  entry: CollectionEntry<"writing">;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const dateFormat = new Intl.DateTimeFormat("en", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
+---
+
+<Main class="container">
+  <article>
+    <a
+      href="/writing"
+      class={cn(
+        linkText({ color: "primary" }),
+        text({ size: "sm" }),
+        "mb-8 inline-block group",
+      )}
+    >
+      ← <span class="group-hover:underline">All writing</span>
+    </a>
+    <header class="mx-auto grid max-w-[62ch] justify-items-start gap-3 pt-2 pb-4 md:pt-4 md:pb-6">
+      {entry.data.publishedAt && (
+        <time
+          class={text({ size: "sm", color: "secondary" })}
+          datetime={entry.data.publishedAt.toISOString()}
+        >
+          {dateFormat.format(entry.data.publishedAt)}
+        </time>
+      )}
+      <div class="grid gap-5">
+        <h1 class={heading({ level: "h1", weight: "regular" })}>
+          {entry.data.title}
+        </h1>
+        {entry.data.lead && (
+          <p class={cn(text({ size: "xl", color: "secondary" }), "text-pretty")}>
+            {entry.data.lead}
+          </p>
+        )}
+      </div>
+    </header>
+    <div class="prose mx-auto">
+      <Content />
+    </div>
+  </article>
+</Main>
