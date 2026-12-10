@@ -28,6 +28,7 @@ const { entry } = Astro.props;
     image: `/og/writing/${entry.id}.png`,
     canonicalUrl: `/writing/${entry.id}`,
     type: "article",
+    datePublished: entry.data.publishedAt,
   }}
   noindex={import.meta.env.MODE === "development"}
 >

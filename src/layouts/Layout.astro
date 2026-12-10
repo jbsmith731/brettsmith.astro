@@ -13,6 +13,7 @@ interface Props {
     canonicalUrl?: string;
     image?: string;
     type?: "website" | "article";
+    datePublished?: Date;
   };
 }
 
@@ -43,6 +44,22 @@ const structuredData = {
       url: Astro.site,
       sameAs: SOCIAL_LINKS.map(({ url }) => url),
     },
+    ...(meta.type === "article"
+      ? [
+          {
+            "@type": "BlogPosting",
+            "@id": `${canonicalUrl}#article`,
+            mainEntityOfPage: canonicalUrl,
+            headline: title,
+            description,
+            ...(meta.image ? { image: absoluteUrl(meta.image) } : {}),
+            ...(meta.datePublished
+              ? { datePublished: meta.datePublished.toISOString() }
+              : {}),
+            author: { "@id": `${Astro.site}#person` },
+          },
+        ]
+      : []),
   ],
 };
 ---

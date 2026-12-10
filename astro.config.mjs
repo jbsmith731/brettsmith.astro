@@ -32,7 +32,12 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
 
-  integrations: [mdx({ rehypePlugins: [externalLinksInNewTab] }), sitemap()],
+  integrations: [
+    mdx({ rehypePlugins: [externalLinksInNewTab] }),
+    sitemap({
+      filter: (page) => !page.startsWith("https://brettsmith.me/writing/preview/"),
+    }),
+  ],
   markdown: {
     shikiConfig: {
       theme: "tokyo-night",
