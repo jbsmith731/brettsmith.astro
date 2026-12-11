@@ -2,8 +2,8 @@
 title: The tradeoffs of replacing a native date input
 description: A native date input worked, but its picker made birth years frustrating to enter. A custom replacement met the interaction and design needs, at the cost of added code and ongoing accessibility and maintenance work.
 lead: HTML and browsers give us so much functionality out of the box, so why do we choose to roll our own custom implementations?
-status: draft
-publishedAt: 2026-12-29
+status: published
+publishedAt: 2026-12-10
 tags: []
 ---
 
@@ -56,7 +56,7 @@ With AI tools and the combination of libraries like [Radix UI](https://www.radix
 
 We use Base UI as the building blocks for our design system library and Base UI has no date input so I was left with the choice of adding a new dependency or writing new functionality. As I mentioned, I used Codex to duplicate the functionality I wanted by referencing the native date input and React Aria.
 
-My form now has an extra 300 or so lines of code to add a date input that could have been as simple as `<input type="date">`. On top of that my team and I are now responsible for ensuring the custom input is fully accessible and retains all of the keyboard events that we could have gotten for free. Now my team and I have the added overhead of maintaining this custom component over time.
+The form now has an extra 300 or so lines of code to add a date input that could have been as simple as `<input type="date">`. On top of that my team and I are now responsible for ensuring the custom input is fully accessible and retains all of the keyboard events that we could have gotten for free and we have the added overhead of maintaining this custom component over time.
 
 There's also something to be said about web standards and consistency. We're adding custom UI in an effort to make the lives of our users easier, but are we succeeding? The fact that you can visit 20 websites with different date inputs and they may behave 20 different ways is slightly concerning.
 
