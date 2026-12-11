@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"a"> {}
+
+const { href = "", ...rest } = Astro.props;
+
+const isExternal = href && typeof href === "string" && href.startsWith("http");
+---
+
+<a
+  href={href}
+  {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+  {...rest}
+>
+  <slot />
+</a>

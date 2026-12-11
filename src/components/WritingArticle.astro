@@ -1,5 +1,6 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
+import MarkdownLink from "./MarkdownLink.astro";
 import Main from "./Main.astro";
 import { heading, linkText, text } from "../styles/text.styles";
 import { cn } from "../helpers/cn";
@@ -43,14 +44,16 @@ const dateFormat = new Intl.DateTimeFormat("en", {
           {entry.data.title}
         </h1>
         {entry.data.lead && (
-          <p class={cn(text({ size: "xl", color: "secondary" }), "text-pretty")}>
+          <p
+            class={cn(text({ size: "xl", color: "secondary" }), "text-pretty")}
+          >
             {entry.data.lead}
           </p>
         )}
       </div>
     </header>
     <div class="prose mx-auto">
-      <Content />
+      <Content components={{ a: MarkdownLink }} />
     </div>
   </article>
 </Main>
