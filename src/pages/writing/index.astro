@@ -21,9 +21,9 @@ const dateFormat = new Intl.DateTimeFormat("en", {
   <Main>
     <PageHero title="Writing" description={description} />
     {entries.length ? (
-      <ul class="grid gap-8">
+      <ul class="grid gap-4 md:gap-8">
         {entries.map((entry) => (
-          <li class="grid gap-2">
+          <li class="grid gap-1">
             {entry.data.publishedAt && (
               <time
                 class={text({ size: "sm", color: "secondary" })}
@@ -32,7 +32,7 @@ const dateFormat = new Intl.DateTimeFormat("en", {
                 {dateFormat.format(entry.data.publishedAt)}
               </time>
             )}
-            <h2 class={heading({ level: "h3" })}>
+            <h2 class={heading({ level: "h4", weight: "medium" })}>
               <a
                 class={linkText({ color: "primary" })}
                 href={`/writing/${entry.id}`}
@@ -40,7 +40,12 @@ const dateFormat = new Intl.DateTimeFormat("en", {
                 {entry.data.title}
               </a>
             </h2>
-            <p class={cn(text({ color: "secondary" }), "max-w-2xl text-pretty")}>
+            <p
+              class={cn(
+                text({ color: "secondary" }),
+                "mt-0.5 max-w-2xl text-pretty",
+              )}
+            >
               {entry.data.description}
             </p>
           </li>

@@ -5,8 +5,8 @@ import PageHero from "../components/PageHero.astro";
 import bookmarks from "../data/bookmarks.json";
 import type { Bookmark } from "../data/bookmarks.types";
 import { createMetaTitle } from "../helpers/seo.helpers";
-import { linkText, text } from "../styles/text.styles";
-import { twMerge } from "tailwind-merge";
+import { heading, linkText, text } from "../styles/text.styles";
+import { cn } from "../helpers/cn";
 
 const description =
   "A curated collection of tools and resources across design, development, and product work.";
@@ -19,23 +19,21 @@ const typedBookmarks: Bookmark[] = bookmarks;
     <PageHero title="Bookmarks" description={description} />
     <ul class="grid gap-4 md:gap-8">
       {typedBookmarks.map((bookmark) => (
-        <li class="link-box grid gap-0.5">
+        <li class="link-box grid gap-1">
           <a
             href={bookmark.url}
             target="_blank"
             rel="noopener noreferrer"
-            class={twMerge(
+            class={cn(
+              heading({ level: "h4", weight: "medium" }),
               linkText({ color: "primary" }),
-              "link-overlay text-xl font-medium",
+              "link-overlay",
             )}
           >
             {bookmark.title} <span aria-hidden="true">↗</span>
           </a>
           <p
-            class={text({
-              color: "secondary",
-              className: "max-sm:leading-snug",
-            })}
+            class={cn(text({ color: "secondary" }), "mt-0.5")}
           >
             {bookmark.description}
           </p>

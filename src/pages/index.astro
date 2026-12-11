@@ -56,9 +56,9 @@ const dateFormat = new Intl.DateTimeFormat("en", {
           All writing <span aria-hidden="true">→</span>
         </a>
       </div>
-      <ul class="grid gap-6">
+      <ul class="grid gap-4 md:gap-8">
         {recentWriting.map((entry) => (
-          <li class="link-box grid content-start gap-2">
+          <li class="link-box grid content-start gap-1">
             {entry.data.publishedAt && (
               <time
                 class={text({ size: "sm", color: "secondary" })}
@@ -75,7 +75,7 @@ const dateFormat = new Intl.DateTimeFormat("en", {
                 {entry.data.title}
               </a>
             </h3>
-            <p class={cn(text({ color: "secondary" }), "text-pretty")}>
+            <p class={cn(text({ color: "secondary" }), "mt-0.5 text-pretty")}>
               {entry.data.description}
             </p>
           </li>
