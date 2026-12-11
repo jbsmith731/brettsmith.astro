@@ -56,16 +56,16 @@ const statusStyles = cva(
               {yearBooks.map((book) => (
                 <li
                   class={cn(
-                    "grid gap-6 py-7 first:pt-0 last:pb-0",
-                    "sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-8",
-                    "md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10",
+                    "grid gap-4 py-7 first:pt-0 last:pb-0",
+                    "sm:gap-8",
+                    "md:grid-cols-[9rem_minmax(0,1fr)] md:gap-10",
                   )}
                 >
                   <div
                     class={cn(
                       "flex aspect-square w-full max-w-40 items-center justify-center",
                       "overflow-hidden rounded-xl bg-surface-subtle p-5",
-                      "sm:max-w-none md:p-6",
+                      "sm:max-w-none md:p-5",
                     )}
                   >
                     {book.cover ? (

@@ -20,7 +20,7 @@ const workHistory = [...WORK_HISTORY].sort((a, b) => {
 ---
 
 <Layout title={TITLE} description={DESCRIPTION}>
-  <Main class="py-20 md:py-24 grid gap-20 md:gap-24">
+  <Main class={cn("grid gap-20 md:gap-24", "py-20 md:py-24")}>
     <div class="grid gap-2 md:gap-3">
       <h1
         class={cn(
@@ -44,8 +44,20 @@ const workHistory = [...WORK_HISTORY].sort((a, b) => {
       <h2 class={twMerge(label, "mb-6")}>Experience</h2>
       <ul class="grid divide-y divide-border-soft">
         {workHistory.map(({ company, description, logos, positions }) => (
-          <li class="grid grid-cols-[3rem_1fr] items-start gap-4 py-6 md:grid-cols-[4rem_1fr] md:gap-8 first:pt-0 last:pb-0">
-            <span class="grid size-12 shrink-0 place-items-center rounded-xl border border-border-soft bg-surface p-2 md:size-16 md:p-3">
+          <li
+            class={cn(
+              "grid grid-cols-[3rem_1fr] items-start gap-4 py-6",
+              "md:grid-cols-[4rem_1fr] md:gap-8",
+              "first:pt-0 last:pb-0",
+            )}
+          >
+            <span
+              class={cn(
+                "grid size-12 shrink-0 place-items-center rounded-xl",
+                "border border-border-soft p-2",
+                "md:size-14 md:p-3",
+              )}
+            >
               {logos?.cropped ? (
                 <img
                   class="max-h-7 max-w-7 object-contain"
