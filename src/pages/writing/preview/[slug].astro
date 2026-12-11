@@ -1,16 +1,11 @@
 ---
-import { getCollection } from "astro:content";
 import Layout from "../../../layouts/Layout.astro";
 import WritingArticle from "../../../components/WritingArticle.astro";
 import { createMetaTitle } from "../../../helpers/seo.helpers";
+import { getPreviewWriting } from "../../../helpers/writing.helpers";
 
 export async function getStaticPaths() {
-  const now = new Date();
-  const entries = await getCollection("writing", ({ data }) =>
-    data.status !== "published" ||
-    data.publishedAt === undefined ||
-    data.publishedAt > now,
-  );
+  const entries = await getPreviewWriting();
 
   return entries.map((entry) => ({
     params: { slug: entry.id },

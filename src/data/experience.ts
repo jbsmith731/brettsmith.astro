@@ -11,10 +11,6 @@ export interface WorkHistoryEntry {
     startDate: number;
     endDate?: number;
   }[];
-  // accomplishments?: {
-  //   year: number;
-  //   description: string;
-  // }[];
   workSamples?: {
     image: string;
     caption: string;
@@ -30,7 +26,7 @@ export const WORK_HISTORY: WorkHistoryEntry[] = [
   {
     company: "ClearOne Advantage",
     description:
-      "As a member of the Lead Experience Pod, my team is responsible for maintaining multiple properties that support the company's lead generation. I also serve as the engineering lead for Beacon UI, the company's web component library.",
+      "As a member of the Lead Experience Pod, my team is responsible for maintaining multiple applications that support the company's lead generation. I also serve as the engineering lead for Beacon UI, the company's web component library.",
     logos: {
       full: "/experience/clearone-full.svg",
       cropped: "/experience/clearone-thumb.svg",

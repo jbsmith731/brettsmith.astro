@@ -2,10 +2,11 @@
 import Layout from "../layouts/Layout.astro";
 import Main from "../components/Main.astro";
 import { TITLE, DESCRIPTION } from "../constants/seo.constants";
-import { heading, label, text } from "../styles/text.styles";
+import { heading, label, linkText, text } from "../styles/text.styles";
 import { twMerge } from "tailwind-merge";
 import { WORK_HISTORY } from "../data/experience";
 import { cn } from "../helpers/cn";
+import { getPublishedWriting } from "../helpers/writing.helpers";
 
 const workHistory = [...WORK_HISTORY].sort((a, b) => {
   const recentYear = (entry: (typeof WORK_HISTORY)[number]) =>
@@ -15,6 +16,12 @@ const workHistory = [...WORK_HISTORY].sort((a, b) => {
     );
 
   return recentYear(b) - recentYear(a);
+});
+
+const recentWriting = (await getPublishedWriting()).slice(0, 3);
+const dateFormat = new Intl.DateTimeFormat("en", {
+  dateStyle: "medium",
+  timeZone: "UTC",
 });
 ---
 
@@ -40,13 +47,50 @@ const workHistory = [...WORK_HISTORY].sort((a, b) => {
     <div class="border-b border-border" />
 
     <section>
+      <div class="mb-6 flex items-center justify-between gap-4">
+        <h2 class={label}>Recent writing</h2>
+        <a
+          class={cn(linkText({ color: "primary" }), "text-sm")}
+          href="/writing"
+        >
+          All writing <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <ul class="grid gap-6">
+        {recentWriting.map((entry) => (
+          <li class="link-box grid content-start gap-2">
+            {entry.data.publishedAt && (
+              <time
+                class={text({ size: "sm", color: "secondary" })}
+                datetime={entry.data.publishedAt.toISOString()}
+              >
+                {dateFormat.format(entry.data.publishedAt)}
+              </time>
+            )}
+            <h3 class={heading({ level: "h4", weight: "medium" })}>
+              <a
+                class={cn(linkText({ color: "primary" }), "link-overlay")}
+                href={`/writing/${entry.id}`}
+              >
+                {entry.data.title}
+              </a>
+            </h3>
+            <p class={cn(text({ color: "secondary" }), "text-pretty")}>
+              {entry.data.description}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
       <h2 class={twMerge(label, "mb-6")}>Experience</h2>
       <ul class="grid divide-y divide-border-soft">
         {workHistory.map(({ company, description, logos, positions }) => (
           <li
             class={cn(
               "grid grid-cols-[3rem_1fr] items-start gap-4 py-6",
-              "md:grid-cols-[4rem_1fr] md:gap-8",
+              "md:grid-cols-[3.5rem_1fr] md:gap-8",
               "first:pt-0 last:pb-0",
             )}
           >
@@ -59,7 +103,7 @@ const workHistory = [...WORK_HISTORY].sort((a, b) => {
             >
               {logos?.cropped ? (
                 <img
-                  class="max-h-7 max-w-7 object-contain"
+                  class="max-h-6 max-w-6 object-contain"
                   src={logos.cropped}
                   alt={`${company} logo`}
                   loading="lazy"
@@ -121,35 +165,5 @@ const workHistory = [...WORK_HISTORY].sort((a, b) => {
         ))}
       </ul>
     </section>
-
-    <!-- <section>
-      <h2 class={twMerge(label, "mb-6")}>Updates</h2>
-      <ul class="grid gap-8">
-        {UPDATES_V2.map(({ year, updates }) => (
-          <li class="grid gap-3 sm:grid-cols-[120px_1fr] md:gap-6">
-            <span
-              class={text({ color: "secondary", className: "leading-snug" })}
-            >
-              {year}
-            </span>
-            <ul class="grid gap-2.5 md:gap-4">
-              {updates.map(({ update, suffix, type }) => (
-                <li class="relative">
-                  {type === UPDATE_TYPE.ROLE && (
-                    <div class="absolute -left-2.75 top-2.25 size-1 rounded-full bg-accent" />
-                  )}
-                  <p class={text({ className: "leading-snug text-pretty" })}>
-                    {update}
-                    {suffix && (
-                      <span class="text-sm text-text-muted"> ({suffix})</span>
-                    )}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
-    </section> -->
   </Main>
 </Layout>

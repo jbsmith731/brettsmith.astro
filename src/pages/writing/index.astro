@@ -1,22 +1,13 @@
 ---
-import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import Main from "../../components/Main.astro";
 import PageHero from "../../components/PageHero.astro";
 import { createMetaTitle } from "../../helpers/seo.helpers";
 import { heading, linkText, text } from "../../styles/text.styles";
 import { cn } from "../../helpers/cn";
+import { getPublishedWriting } from "../../helpers/writing.helpers";
 
-const now = new Date();
-const entries = (await getCollection("writing", ({ data }) =>
-  data.status === "published" &&
-  data.publishedAt !== undefined &&
-  data.publishedAt <= now,
-)).sort((a, b) => {
-  const aDate = a.data.publishedAt?.getTime() ?? 0;
-  const bDate = b.data.publishedAt?.getTime() ?? 0;
-  return bDate - aDate;
-});
+const entries = await getPublishedWriting();
 
 const description =
   "Notes and essays on design, technology, and the things I’m learning.";
