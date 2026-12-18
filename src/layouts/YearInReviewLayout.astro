@@ -1,0 +1,42 @@
+---
+import uncutSans from "../assets/fonts/UncutSans-Latin-Variable.woff2";
+import { TITLE, DESCRIPTION } from "../constants/seo.constants";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = `2026 · Year in review · ${TITLE}`, description = DESCRIPTION } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={uncutSans} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  html,
+  body {
+    min-height: 100%;
+    background: var(--color-surface-subtle);
+  }
+
+  body {
+    margin: 0;
+  }
+</style>

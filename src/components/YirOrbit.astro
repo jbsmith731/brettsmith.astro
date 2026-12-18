@@ -1,0 +1,284 @@
+---
+import LogoMark from "./LogoMark.astro";
+
+const entries = [
+  { number: "01", category: "THE WORK", title: "A year of making things that matter.", detail: "12 launches · 4 long nights · 1 very good team" },
+  { number: "02", category: "IN THE STUDIO", title: "Small details. Surprisingly big feelings.", detail: "Design systems · better defaults · fewer tabs" },
+  { number: "03", category: "THE INTERNET", title: "Less noise, more things worth keeping.", detail: "A reading list that got out of hand" },
+  { number: "04", category: "OUT THERE", title: "A change of scenery changes everything.", detail: "8 cities · 14,203 photos · 1 lost hat" },
+  { number: "05", category: "GOOD COMPANY", title: "The best work was never done alone.", detail: "New collaborators · old friends · open doors" },
+  { number: "06", category: "LEARNING", title: "Curiosity kept finding new directions.", detail: "Things shipped · things scrapped · things learned" },
+  { number: "07", category: "A PERSONAL BEST", title: "A little more room for the good stuff.", detail: "More walks · slower mornings · better questions" },
+  { number: "08", category: "NEXT UP", title: "Taking the good parts with me.", detail: "Onward into 2027 →" },
+];
+---
+
+<main class="year-page">
+  <header class="page-head">
+    <LogoMark />
+  </header>
+
+  <section class="orbit-section" aria-label="2026 year in review">
+    <div class="orbit-sticky">
+      <canvas class="orbit-canvas" aria-hidden="true"></canvas>
+      <ol class="sr-only">
+        {entries.map((entry) => <li>{entry.category}: {entry.title} {entry.detail}</li>)}
+      </ol>
+      <p class="webgl-fallback" hidden>This browser can’t display the WebGL card view. Your year in review is listed for screen readers.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+  import * as THREE from "three";
+
+  const canvas = document.querySelector<HTMLCanvasElement>(".orbit-canvas");
+  const section = canvas?.closest(".orbit-section");
+  const fallback = document.querySelector<HTMLElement>(".webgl-fallback");
+  if (!canvas || !section) throw new Error("Year in review scene is missing");
+
+  const entries = [
+    { number: "01", category: "THE WORK", line1: "A year of making", line2: "things that matter.", detail: "12 launches · 4 long nights · 1 very good team" },
+    { number: "02", category: "IN THE STUDIO", line1: "Small details.", line2: "Surprisingly big feelings.", detail: "Design systems · better defaults · fewer tabs" },
+    { number: "03", category: "THE INTERNET", line1: "Less noise, more", line2: "things worth keeping.", detail: "A reading list that got out of hand" },
+    { number: "04", category: "OUT THERE", line1: "A change of scenery", line2: "changes everything.", detail: "8 cities · 14,203 photos · 1 lost hat" },
+    { number: "05", category: "GOOD COMPANY", line1: "The best work was", line2: "never done alone.", detail: "New collaborators · old friends · open doors" },
+    { number: "06", category: "LEARNING", line1: "Curiosity kept finding", line2: "new directions.", detail: "Things shipped · things scrapped · things learned" },
+    { number: "07", category: "A PERSONAL BEST", line1: "A little more room", line2: "for the good stuff.", detail: "More walks · slower mornings · better questions" },
+    { number: "08", category: "NEXT UP", line1: "Taking the good parts", line2: "with me.", detail: "Onward into 2027 →" },
+  ];
+
+  try {
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true,
+      powerPreference: "high-performance",
+    });
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+    const cards = new THREE.Group();
+    scene.add(cards);
+
+    const rootStyles = getComputedStyle(document.documentElement);
+    const colors = {
+      surface: rootStyles.getPropertyValue("--color-surface").trim() || "#fff",
+      text: rootStyles.getPropertyValue("--color-text-primary").trim() || "#191c19",
+      muted: rootStyles.getPropertyValue("--color-text-muted").trim() || "#686e68",
+      accent: rootStyles.getPropertyValue("--color-accent").trim() || "#315fea",
+      border: rootStyles.getPropertyValue("--color-border-soft").trim() || "#dfe1dc",
+    };
+
+    type CardView = {
+      mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+      material: THREE.MeshBasicMaterial;
+      texture: THREE.CanvasTexture;
+      canvas: HTMLCanvasElement;
+      context: CanvasRenderingContext2D;
+      index: number;
+      blur: number;
+    };
+    let cardViews: CardView[] = [];
+    let scrollProgress = 0;
+    let frame = 0;
+    let ready = false;
+
+    const paintCard = (view: CardView, blur: number) => {
+      const { canvas: cardCanvas, context: ctx, index } = view;
+      const entry = entries[index];
+      ctx.clearRect(0, 0, cardCanvas.width, cardCanvas.height);
+      ctx.beginPath();
+      ctx.roundRect(1, 1, cardCanvas.width - 2, cardCanvas.height - 2, 36);
+      ctx.fillStyle = colors.surface;
+      ctx.fill();
+      ctx.save();
+      ctx.clip();
+      ctx.filter = blur > 0.05 ? `blur(${blur}px)` : "none";
+      ctx.fillStyle = colors.muted;
+      ctx.font = "24px 'Fragment Mono', monospace";
+      ctx.fillText(entry.category, 88, 110);
+      ctx.fillStyle = colors.accent;
+      ctx.fillRect(88, 148, 52, 5);
+      ctx.fillStyle = colors.text;
+      ctx.font = "600 104px 'Uncut Sans', sans-serif";
+      ctx.fillText(entry.line1, 88, 390, 1218);
+      ctx.fillText(entry.line2, 88, 520, 1218);
+      ctx.fillStyle = colors.muted;
+      ctx.font = "26px 'Fragment Mono', monospace";
+      ctx.fillText(entry.detail, 88, 826, 1218);
+      ctx.fillStyle = colors.text;
+      ctx.font = "24px 'Fragment Mono', monospace";
+      ctx.fillText(entry.number, 1260, 110);
+      ctx.restore();
+      ctx.beginPath();
+      ctx.roundRect(1, 1, cardCanvas.width - 2, cardCanvas.height - 2, 36);
+      ctx.strokeStyle = colors.border;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      view.texture.needsUpdate = true;
+      view.blur = blur;
+    };
+
+    const createCardGeometry = (width: number, height: number, radius: number, halfArc: number) => {
+      const columns = 48;
+      const rows = 10;
+      const positions: number[] = [];
+      const uvs: number[] = [];
+      const indices: number[] = [];
+      for (let row = 0; row <= rows; row += 1) {
+        const v = row / rows;
+        const y = (0.5 - v) * height;
+        for (let column = 0; column <= columns; column += 1) {
+          const u = column / columns;
+          const localAngle = (u - 0.5) * 2 * halfArc;
+          positions.push(
+            radius * Math.sin(localAngle),
+            y,
+            radius * (Math.cos(localAngle) - 1),
+          );
+          uvs.push(u, 1 - v);
+        }
+      }
+      for (let row = 0; row < rows; row += 1) {
+        for (let column = 0; column < columns; column += 1) {
+          const a = row * (columns + 1) + column;
+          const b = a + 1;
+          const c = a + columns + 1;
+          const d = c + 1;
+          indices.push(a, c, b, b, c, d);
+        }
+      }
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+      geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+      geometry.setIndex(indices);
+      geometry.computeVertexNormals();
+      return geometry;
+    };
+
+    const renderScene = () => {
+      frame = 0;
+      const angle = -scrollProgress * Math.PI * 2;
+      const sorted = [...cardViews].sort((a, b) => {
+        const depthA = Math.cos(angle + a.index * Math.PI / 4);
+        const depthB = Math.cos(angle + b.index * Math.PI / 4);
+        return depthA - depthB;
+      });
+      sorted.forEach((view) => {
+        const theta = angle + view.index * Math.PI / 4;
+        const facing = Math.cos(theta);
+        view.mesh.visible = facing > 0;
+        view.mesh.position.set(
+          Math.sin(theta) * view.mesh.userData.radius,
+          0,
+          Math.cos(theta) * view.mesh.userData.radius,
+        );
+        view.mesh.rotation.y = theta;
+        view.material.opacity = Math.min(1, Math.max(0, facing / 0.38));
+        view.material.depthWrite = view.material.opacity > 0.98;
+        const distance = Math.abs(Math.atan2(Math.sin(theta), Math.cos(theta)));
+        const blur = Math.pow(Math.min(distance / (Math.PI / 2), 1), 1.5) * 5;
+        if (Math.abs(blur - view.blur) > 0.12) paintCard(view, blur);
+      });
+      renderer.render(scene, camera);
+    };
+
+    const queueRender = () => {
+      if (!frame) frame = requestAnimationFrame(renderScene);
+    };
+
+    const rebuildScene = () => {
+      const bounds = canvas.getBoundingClientRect();
+      const width = Math.max(bounds.width, 1);
+      const height = Math.max(bounds.height, 1);
+      const aspect = width / height;
+      renderer.setSize(width, height, false);
+      camera.aspect = aspect;
+      camera.updateProjectionMatrix();
+
+      cardViews.forEach(({ mesh, texture, material }) => {
+        cards.remove(mesh);
+        mesh.geometry.dispose();
+        texture.dispose();
+        material.dispose();
+      });
+      cardViews = [];
+
+      const cameraDepth = 6.2;
+      const viewHeight = 2 * cameraDepth * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const viewWidth = viewHeight * aspect;
+      const cardWidth = Math.min(viewWidth * (aspect < 0.8 ? 0.86 : 0.45), viewHeight * 0.8);
+      const ringRadius = Math.max(aspect < 0.8 ? 2.6 : 5, cardWidth / (2 * Math.sin(Math.PI / 8 - 0.035)));
+      const cardHeight = cardWidth * (952 / 1400);
+      const halfArc = Math.min(Math.asin(cardWidth / (2 * ringRadius)), Math.PI / 8 - 0.035);
+      camera.position.set(0, 0, ringRadius + cameraDepth);
+      camera.lookAt(0, 0, 0);
+
+      entries.forEach((_, index) => {
+        const textureCanvas = document.createElement("canvas");
+        textureCanvas.width = 1400;
+        textureCanvas.height = 952;
+        const context = textureCanvas.getContext("2d");
+        if (!context) return;
+        const texture = new THREE.CanvasTexture(textureCanvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.minFilter = THREE.LinearFilter;
+        texture.magFilter = THREE.LinearFilter;
+        texture.generateMipmaps = false;
+        const material = new THREE.MeshBasicMaterial({
+          map: texture,
+          transparent: true,
+          alphaTest: 0.02,
+          side: THREE.DoubleSide,
+          depthWrite: true,
+          toneMapped: false,
+        });
+        const geometry = createCardGeometry(cardWidth, cardHeight, ringRadius, halfArc);
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.userData.radius = ringRadius;
+        cards.add(mesh);
+        const view: CardView = { mesh, material, texture, canvas: textureCanvas, context, index, blur: -1 };
+        cardViews.push(view);
+        paintCard(view, 0);
+      });
+      queueRender();
+    };
+
+    const updateScroll = () => {
+      const range = section.getBoundingClientRect().height - window.innerHeight;
+      scrollProgress = range > 0
+        ? Math.max(0, Math.min(1, -section.getBoundingClientRect().top / range))
+        : 0;
+      queueRender();
+    };
+
+    document.fonts.ready.then(() => {
+      ready = true;
+      rebuildScene();
+      updateScroll();
+    });
+    window.addEventListener("resize", () => { if (ready) rebuildScene(); }, { passive: true });
+    window.addEventListener("scroll", updateScroll, { passive: true });
+  } catch (error) {
+    console.error("Unable to start the year in review WebGL scene", error);
+    if (fallback) fallback.hidden = false;
+  }
+</script>
+
+<style>
+  .year-page { min-height: 100svh; overflow: clip; color: var(--color-text-primary); background: var(--color-surface-subtle); }
+  .page-head { position: fixed; z-index: 2; top: 28px; left: clamp(1.25rem, 4.2vw, 4.5rem); }
+  .orbit-section { height: 310svh; position: relative; background: var(--color-surface-subtle); }
+  .orbit-sticky { height: 100svh; min-height: 620px; position: sticky; top: 0; overflow: hidden; isolation: isolate; }
+  .orbit-canvas { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; }
+  .webgl-fallback { position: absolute; left: 1.25rem; bottom: 110px; font-size: 12px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  @media (max-width: 700px) {
+    .orbit-section { height: 260svh; }
+    .orbit-sticky { min-height: 540px; }
+  }
+</style>
