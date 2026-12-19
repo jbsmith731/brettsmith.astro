@@ -14,6 +14,15 @@ const entries = [
 ---
 
 <main class="year-page">
+  <div class="loading-screen" data-loading-screen role="status" aria-live="polite">
+    <div class="loading-meter" aria-label="Loading year in review">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="loading-track" cx="50" cy="50" r="44" />
+        <circle class="loading-progress" data-loading-progress cx="50" cy="50" r="44" />
+      </svg>
+      <span data-loading-percent>0%</span>
+    </div>
+  </div>
   <header class="page-head">
     <LogoMark />
   </header>
@@ -35,6 +44,23 @@ const entries = [
   const canvas = document.querySelector<HTMLCanvasElement>(".orbit-canvas");
   const section = canvas?.closest(".orbit-section");
   const fallback = document.querySelector<HTMLElement>(".webgl-fallback");
+  const loadingScreen = document.querySelector<HTMLElement>("[data-loading-screen]");
+  const loadingPercent = document.querySelector<HTMLElement>("[data-loading-percent]");
+  const loadingProgress = document.querySelector<SVGCircleElement>("[data-loading-progress]");
+  const loadingCircumference = 2 * Math.PI * 44;
+  const setLoadingProgress = (progress: number) => {
+    const percent = Math.max(0, Math.min(100, Math.round(progress)));
+    if (loadingPercent) loadingPercent.textContent = `${percent}%`;
+    if (loadingProgress) {
+      loadingProgress.style.strokeDashoffset = `${loadingCircumference * (1 - percent / 100)}`;
+    }
+  };
+  const dismissLoadingScreen = () => {
+    setLoadingProgress(100);
+    window.setTimeout(() => loadingScreen?.classList.add("is-loaded"), 220);
+    window.setTimeout(() => loadingScreen?.remove(), 650);
+  };
+  const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
   if (!canvas || !section) throw new Error("Year in review scene is missing");
 
   const entries = [
@@ -72,10 +98,36 @@ const entries = [
       accent: rootStyles.getPropertyValue("--color-accent").trim() || "#315fea",
       border: rootStyles.getPropertyValue("--color-border-soft").trim() || "#dfe1dc",
     };
+    const shadowCanvas = document.createElement("canvas");
+    shadowCanvas.width = 1400;
+    shadowCanvas.height = 952;
+    const shadowContext = shadowCanvas.getContext("2d");
+    if (!shadowContext) throw new Error("Unable to create card shadow texture");
+    shadowContext.save();
+    shadowContext.shadowColor = "rgba(25, 28, 25, 0.3)";
+    shadowContext.shadowBlur = 42;
+    shadowContext.shadowOffsetY = 22;
+    shadowContext.fillStyle = "#fff";
+    shadowContext.beginPath();
+    shadowContext.roundRect(110, 84, 1180, 784, 36);
+    shadowContext.fill();
+    shadowContext.restore();
+    shadowContext.globalCompositeOperation = "destination-out";
+    shadowContext.beginPath();
+    shadowContext.roundRect(110, 84, 1180, 784, 36);
+    shadowContext.fill();
+    const shadowTexture = new THREE.CanvasTexture(shadowCanvas);
+    shadowTexture.colorSpace = THREE.SRGBColorSpace;
+    shadowTexture.minFilter = THREE.LinearFilter;
+    shadowTexture.magFilter = THREE.LinearFilter;
+    shadowTexture.generateMipmaps = false;
 
     type CardView = {
+      group: THREE.Group;
       mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
       material: THREE.MeshBasicMaterial;
+      shadowMesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+      shadowMaterial: THREE.MeshBasicMaterial;
       texture: THREE.CanvasTexture;
       canvas: HTMLCanvasElement;
       context: CanvasRenderingContext2D;
@@ -171,18 +223,20 @@ const entries = [
       sorted.forEach((view) => {
         const theta = angle + view.index * Math.PI / 4;
         const facing = Math.cos(theta);
-        view.mesh.visible = facing > 0;
-        view.mesh.position.set(
-          Math.sin(theta) * view.mesh.userData.radius,
+        view.group.visible = facing > 0;
+        if (!view.group.visible) return;
+        view.group.position.set(
+          Math.sin(theta) * view.group.userData.radius,
           0,
-          Math.cos(theta) * view.mesh.userData.radius,
+          Math.cos(theta) * view.group.userData.radius,
         );
-        view.mesh.rotation.y = theta;
+        view.group.rotation.y = theta;
         view.material.opacity = Math.min(1, Math.max(0, facing / 0.38));
         view.material.depthWrite = view.material.opacity > 0.98;
+        view.shadowMaterial.opacity = view.material.opacity * 0.18;
         const distance = Math.abs(Math.atan2(Math.sin(theta), Math.cos(theta)));
-        const blur = Math.pow(Math.min(distance / (Math.PI / 2), 1), 1.5) * 5;
-        if (Math.abs(blur - view.blur) > 0.12) paintCard(view, blur);
+        const blur = Math.pow(Math.min(distance / (Math.PI / 2), 1), 1.5) * 7;
+        if (Math.abs(blur - view.blur) > 0.35) paintCard(view, blur);
       });
       renderer.render(scene, camera);
     };
@@ -191,7 +245,7 @@ const entries = [
       if (!frame) frame = requestAnimationFrame(renderScene);
     };
 
-    const rebuildScene = () => {
+    const rebuildScene = async (showProgress = false) => {
       const bounds = canvas.getBoundingClientRect();
       const width = Math.max(bounds.width, 1);
       const height = Math.max(bounds.height, 1);
@@ -200,11 +254,12 @@ const entries = [
       camera.aspect = aspect;
       camera.updateProjectionMatrix();
 
-      cardViews.forEach(({ mesh, texture, material }) => {
-        cards.remove(mesh);
+      cardViews.forEach(({ group, mesh, texture, material, shadowMaterial }) => {
+        cards.remove(group);
         mesh.geometry.dispose();
         texture.dispose();
         material.dispose();
+        shadowMaterial.dispose();
       });
       cardViews = [];
 
@@ -212,13 +267,13 @@ const entries = [
       const viewHeight = 2 * cameraDepth * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       const viewWidth = viewHeight * aspect;
       const cardWidth = Math.min(viewWidth * (aspect < 0.8 ? 0.86 : 0.45), viewHeight * 0.8);
-      const ringRadius = Math.max(aspect < 0.8 ? 2.6 : 5, cardWidth / (2 * Math.sin(Math.PI / 8 - 0.035)));
       const cardHeight = cardWidth * (952 / 1400);
-      const halfArc = Math.min(Math.asin(cardWidth / (2 * ringRadius)), Math.PI / 8 - 0.035);
+      const halfArc = Math.PI / 8 - 0.025;
+      const ringRadius = cardWidth / (2 * Math.sin(halfArc));
       camera.position.set(0, 0, ringRadius + cameraDepth);
       camera.lookAt(0, 0, 0);
 
-      entries.forEach((_, index) => {
+      for (const [index] of entries.entries()) {
         const textureCanvas = document.createElement("canvas");
         textureCanvas.width = 1400;
         textureCanvas.height = 952;
@@ -239,12 +294,33 @@ const entries = [
         });
         const geometry = createCardGeometry(cardWidth, cardHeight, ringRadius, halfArc);
         const mesh = new THREE.Mesh(geometry, material);
-        mesh.userData.radius = ringRadius;
-        cards.add(mesh);
-        const view: CardView = { mesh, material, texture, canvas: textureCanvas, context, index, blur: -1 };
+        mesh.renderOrder = 1;
+        const shadowMaterial = new THREE.MeshBasicMaterial({
+          map: shadowTexture,
+          transparent: true,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+          toneMapped: false,
+          color: 0x242824,
+          opacity: 0.18,
+        });
+        const shadowMesh = new THREE.Mesh(geometry, shadowMaterial);
+        shadowMesh.position.set(0, -0.045, -0.035);
+        shadowMesh.scale.set(1.075, 1.075, 1);
+        shadowMesh.renderOrder = 0;
+        const group = new THREE.Group();
+        group.userData.radius = ringRadius;
+        group.add(shadowMesh, mesh);
+        cards.add(group);
+        const view: CardView = { group, mesh, material, shadowMesh, shadowMaterial, texture, canvas: textureCanvas, context, index, blur: -1 };
         cardViews.push(view);
         paintCard(view, 0);
-      });
+        if (showProgress) {
+          setLoadingProgress(25 + ((index + 1) / entries.length) * 65);
+          await nextFrame();
+          await new Promise<void>((resolve) => window.setTimeout(resolve, 180));
+        }
+      }
       queueRender();
     };
 
@@ -257,19 +333,32 @@ const entries = [
     };
 
     document.fonts.ready.then(() => {
+      setLoadingProgress(20);
       ready = true;
-      rebuildScene();
-      updateScroll();
+      void rebuildScene(true).then(async () => {
+        updateScroll();
+        await nextFrame();
+        dismissLoadingScreen();
+      });
     });
-    window.addEventListener("resize", () => { if (ready) rebuildScene(); }, { passive: true });
+    window.addEventListener("resize", () => { if (ready) void rebuildScene(); }, { passive: true });
     window.addEventListener("scroll", updateScroll, { passive: true });
   } catch (error) {
     console.error("Unable to start the year in review WebGL scene", error);
     if (fallback) fallback.hidden = false;
+    dismissLoadingScreen();
   }
 </script>
 
 <style>
+  .loading-screen { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; background: var(--color-surface-subtle); opacity: 1; transition: opacity 360ms ease; }
+  .loading-screen.is-loaded { opacity: 0; pointer-events: none; }
+  .loading-meter { position: relative; width: 112px; aspect-ratio: 1; display: grid; place-items: center; }
+  .loading-meter svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .loading-meter circle { fill: none; stroke-width: 2; }
+  .loading-track { stroke: var(--color-border); }
+  .loading-progress { stroke: var(--color-accent); stroke-linecap: round; stroke-dasharray: 276.46; stroke-dashoffset: 276.46; transition: stroke-dashoffset 180ms ease; }
+  .loading-meter span { color: var(--color-text-primary); font: 12px/1 var(--font-mono); font-variant-numeric: tabular-nums; }
   .year-page { min-height: 100svh; overflow: clip; color: var(--color-text-primary); background: var(--color-surface-subtle); }
   .page-head { position: fixed; z-index: 2; top: 28px; left: clamp(1.25rem, 4.2vw, 4.5rem); }
   .orbit-section { height: 310svh; position: relative; background: var(--color-surface-subtle); }
