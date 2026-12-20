@@ -2,38 +2,147 @@
 import LogoMark from "./LogoMark.astro";
 
 const entries = [
-  { number: "01", category: "THE WORK", title: "A year of making things that matter.", detail: "12 launches · 4 long nights · 1 very good team" },
-  { number: "02", category: "IN THE STUDIO", title: "Small details. Surprisingly big feelings.", detail: "Design systems · better defaults · fewer tabs" },
-  { number: "03", category: "THE INTERNET", title: "Less noise, more things worth keeping.", detail: "A reading list that got out of hand" },
-  { number: "04", category: "OUT THERE", title: "A change of scenery changes everything.", detail: "8 cities · 14,203 photos · 1 lost hat" },
-  { number: "05", category: "GOOD COMPANY", title: "The best work was never done alone.", detail: "New collaborators · old friends · open doors" },
-  { number: "06", category: "LEARNING", title: "Curiosity kept finding new directions.", detail: "Things shipped · things scrapped · things learned" },
-  { number: "07", category: "A PERSONAL BEST", title: "A little more room for the good stuff.", detail: "More walks · slower mornings · better questions" },
-  { number: "08", category: "NEXT UP", title: "Taking the good parts with me.", detail: "Onward into 2027 →" },
+  {
+    number: "01",
+    category: "THE WORK",
+    title: "A year of making things that matter.",
+    detail: "12 launches · 4 long nights · 1 very good team",
+  },
+  {
+    number: "02",
+    category: "IN THE STUDIO",
+    title: "Small details. Surprisingly big feelings.",
+    detail: "Design systems · better defaults · fewer tabs",
+  },
+  {
+    number: "03",
+    category: "THE INTERNET",
+    title: "Less noise, more things worth keeping.",
+    detail: "A reading list that got out of hand",
+  },
+  {
+    number: "04",
+    category: "OUT THERE",
+    title: "A change of scenery changes everything.",
+    detail: "8 cities · 14,203 photos · 1 lost hat",
+  },
+  {
+    number: "05",
+    category: "GOOD COMPANY",
+    title: "The best work was never done alone.",
+    detail: "New collaborators · old friends · open doors",
+  },
+  {
+    number: "06",
+    category: "LEARNING",
+    title: "Curiosity kept finding new directions.",
+    detail: "Things shipped · things scrapped · things learned",
+  },
+  {
+    number: "07",
+    category: "A PERSONAL BEST",
+    title: "A little more room for the good stuff.",
+    detail: "More walks · slower mornings · better questions",
+  },
+  {
+    number: "08",
+    category: "NEXT UP",
+    title: "Taking the good parts with me.",
+    detail: "Onward into 2027 →",
+  },
 ];
 ---
 
 <main class="year-page">
-  <div class="loading-screen" data-loading-screen role="status" aria-live="polite">
-    <div class="loading-meter" aria-label="Loading year in review">
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <circle class="loading-track" cx="50" cy="50" r="44" />
-        <circle class="loading-progress" data-loading-progress cx="50" cy="50" r="44" />
-      </svg>
-      <span data-loading-percent>0%</span>
-    </div>
-  </div>
+  <div class="loading-screen" data-loading-screen></div>
   <header class="page-head">
     <LogoMark />
+    <span class="page-head-title">YEAR IN REVIEW</span>
+    <span class="page-head-year" aria-label="2026">
+      <span>2</span>
+      <span>0</span>
+      <span>2</span>
+      <span>6</span>
+    </span>
   </header>
 
   <section class="orbit-section" aria-label="2026 year in review">
     <div class="orbit-sticky">
+      <div class="loading-title" data-year-title>
+        <div
+          class="year-word"
+          data-counter-word
+          role="status"
+          aria-label="Loading year in review"
+        >
+          <span class="year-digit">
+            <span
+              class="counter-character"
+              data-digit
+              style="--digit-delay: 0ms"
+            >
+              0
+            </span>
+          </span>
+          <span class="year-digit">
+            <span
+              class="counter-character"
+              data-digit
+              style="--digit-delay: 70ms"
+            >
+              0
+            </span>
+          </span>
+          <span class="year-digit">
+            <span
+              class="counter-character"
+              data-digit
+              style="--digit-delay: 140ms"
+            >
+              0
+            </span>
+          </span>
+          <span class="year-digit">
+            <span
+              class="counter-character"
+              data-digit
+              style="--digit-delay: 210ms"
+            >
+              0
+            </span>
+          </span>
+        </div>
+        <div
+          class="year-word year-word-final"
+          data-final-word
+          aria-hidden="true"
+        >
+          <span class="year-digit">
+            <span data-year-character>2</span>
+          </span>
+          <span class="year-digit">
+            <span data-year-character>0</span>
+          </span>
+          <span class="year-digit">
+            <span data-year-character>2</span>
+          </span>
+          <span class="year-digit">
+            <span data-year-character>6</span>
+          </span>
+        </div>
+      </div>
       <canvas class="orbit-canvas" aria-hidden="true"></canvas>
       <ol class="sr-only">
-        {entries.map((entry) => <li>{entry.category}: {entry.title} {entry.detail}</li>)}
+        {entries.map((entry) => (
+          <li>
+            {entry.category}: {entry.title} {entry.detail}
+          </li>
+        ))}
       </ol>
-      <p class="webgl-fallback" hidden>This browser can’t display the WebGL card view. Your year in review is listed for screen readers.</p>
+      <p class="webgl-fallback" hidden>
+        This browser can’t display the WebGL card view. Your year in review is
+        listed for screen readers.
+      </p>
     </div>
   </section>
 </main>
@@ -44,34 +153,166 @@ const entries = [
   const canvas = document.querySelector<HTMLCanvasElement>(".orbit-canvas");
   const section = canvas?.closest(".orbit-section");
   const fallback = document.querySelector<HTMLElement>(".webgl-fallback");
-  const loadingScreen = document.querySelector<HTMLElement>("[data-loading-screen]");
-  const loadingPercent = document.querySelector<HTMLElement>("[data-loading-percent]");
-  const loadingProgress = document.querySelector<SVGCircleElement>("[data-loading-progress]");
-  const loadingCircumference = 2 * Math.PI * 44;
+  const loadingScreen = document.querySelector<HTMLElement>(
+    "[data-loading-screen]",
+  );
+  const yearTitle = document.querySelector<HTMLElement>("[data-year-title]");
+  const counterWord = yearTitle?.querySelector<HTMLElement>(
+    "[data-counter-word]",
+  );
+  const finalWord = yearTitle?.querySelector<HTMLElement>("[data-final-word]");
+  const digitSlots = [
+    ...(counterWord?.querySelectorAll<HTMLElement>(".year-digit") ?? []),
+  ];
+  const finalDigits = [
+    ...(finalWord?.querySelectorAll<HTMLElement>("[data-year-character]") ??
+      []),
+  ];
+  let displayedProgress = 0;
+  let progressFrame = 0;
   const setLoadingProgress = (progress: number) => {
-    const percent = Math.max(0, Math.min(100, Math.round(progress)));
-    if (loadingPercent) loadingPercent.textContent = `${percent}%`;
-    if (loadingProgress) {
-      loadingProgress.style.strokeDashoffset = `${loadingCircumference * (1 - percent / 100)}`;
+    const target = Math.max(0, Math.min(100, progress));
+    const start = displayedProgress;
+    const startedAt = performance.now();
+    if (progressFrame) cancelAnimationFrame(progressFrame);
+    const update = (now: number) => {
+      const t = Math.min(1, (now - startedAt) / 160);
+      displayedProgress = start + (target - start) * t;
+      const digits = `${Math.round(displayedProgress)}`.padStart(4, "0");
+      digitSlots.forEach((slot, index) => {
+        const digit = slot.querySelector<HTMLElement>("[data-digit]");
+        if (digit) digit.textContent = digits[index];
+      });
+      if (t < 1) progressFrame = requestAnimationFrame(update);
+      else {
+        displayedProgress = target;
+        progressFrame = 0;
+      }
+    };
+    progressFrame = requestAnimationFrame(update);
+  };
+  const animateYearChange = async () => {
+    if (!counterWord || !finalDigits.length) return;
+    const outgoing = digitSlots
+      .map((slot, index) => {
+        const character = slot.querySelector<HTMLElement>("[data-digit]");
+        return character?.animate(
+          [
+            { transform: "translate3d(0, 0, 0)", opacity: 1 },
+            { transform: "translate3d(0, -105%, 0)", opacity: 1 },
+          ],
+          {
+            duration: 600,
+            delay: index * 120,
+            easing: "cubic-bezier(0.2, 0.75, 0.25, 1)",
+            fill: "both",
+          },
+        ).finished;
+      })
+      .filter((animation): animation is Promise<Animation> =>
+        Boolean(animation),
+      );
+    const incoming = finalDigits.map((digit, index) => {
+      digit.style.transform = "translate3d(0, 105%, 0)";
+      digit.style.opacity = "0";
+      return digit.animate(
+        [
+          { transform: "translate3d(0, 105%, 0)", opacity: 0 },
+          { transform: "translate3d(0, 0, 0)", opacity: 1 },
+        ],
+        {
+          duration: 620,
+          delay: 120 + index * 120,
+          easing: "cubic-bezier(0.2, 0.75, 0.25, 1)",
+          fill: "both",
+        },
+      );
+    });
+    await Promise.all([
+      ...outgoing,
+      ...incoming.map((animation) => animation.finished),
+    ]);
+    incoming.forEach((animation) => animation.cancel());
+    counterWord.remove();
+    finalDigits.forEach((digit) => {
+      digit.style.transform = "translate3d(0, 0, 0)";
+      digit.style.opacity = "1";
+    });
+  };
+  const dismissLoadingScreen = async () => {
+    setLoadingProgress(100);
+    await new Promise<void>((resolve) => window.setTimeout(resolve, 480));
+    await animateYearChange();
+    yearTitle?.setAttribute("aria-label", "2026");
+    yearTitle?.setAttribute("role", "img");
+    yearTitle?.classList.add("is-scene-title");
+    window.dispatchEvent(new Event("scroll"));
+    if (loadingScreen) {
+      loadingScreen.classList.add("is-leaving");
+      window.setTimeout(() => loadingScreen.remove(), 420);
     }
   };
-  const dismissLoadingScreen = () => {
-    setLoadingProgress(100);
-    window.setTimeout(() => loadingScreen?.classList.add("is-loaded"), 220);
-    window.setTimeout(() => loadingScreen?.remove(), 650);
-  };
-  const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+  const nextFrame = () =>
+    new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
   if (!canvas || !section) throw new Error("Year in review scene is missing");
 
   const entries = [
-    { number: "01", category: "THE WORK", line1: "A year of making", line2: "things that matter.", detail: "12 launches · 4 long nights · 1 very good team" },
-    { number: "02", category: "IN THE STUDIO", line1: "Small details.", line2: "Surprisingly big feelings.", detail: "Design systems · better defaults · fewer tabs" },
-    { number: "03", category: "THE INTERNET", line1: "Less noise, more", line2: "things worth keeping.", detail: "A reading list that got out of hand" },
-    { number: "04", category: "OUT THERE", line1: "A change of scenery", line2: "changes everything.", detail: "8 cities · 14,203 photos · 1 lost hat" },
-    { number: "05", category: "GOOD COMPANY", line1: "The best work was", line2: "never done alone.", detail: "New collaborators · old friends · open doors" },
-    { number: "06", category: "LEARNING", line1: "Curiosity kept finding", line2: "new directions.", detail: "Things shipped · things scrapped · things learned" },
-    { number: "07", category: "A PERSONAL BEST", line1: "A little more room", line2: "for the good stuff.", detail: "More walks · slower mornings · better questions" },
-    { number: "08", category: "NEXT UP", line1: "Taking the good parts", line2: "with me.", detail: "Onward into 2027 →" },
+    {
+      number: "01",
+      category: "THE WORK",
+      line1: "A year of making",
+      line2: "things that matter.",
+      detail: "12 launches · 4 long nights · 1 very good team",
+    },
+    {
+      number: "02",
+      category: "IN THE STUDIO",
+      line1: "Small details.",
+      line2: "Surprisingly big feelings.",
+      detail: "Design systems · better defaults · fewer tabs",
+    },
+    {
+      number: "03",
+      category: "THE INTERNET",
+      line1: "Less noise, more",
+      line2: "things worth keeping.",
+      detail: "A reading list that got out of hand",
+    },
+    {
+      number: "04",
+      category: "OUT THERE",
+      line1: "A change of scenery",
+      line2: "changes everything.",
+      detail: "8 cities · 14,203 photos · 1 lost hat",
+    },
+    {
+      number: "05",
+      category: "GOOD COMPANY",
+      line1: "The best work was",
+      line2: "never done alone.",
+      detail: "New collaborators · old friends · open doors",
+    },
+    {
+      number: "06",
+      category: "LEARNING",
+      line1: "Curiosity kept finding",
+      line2: "new directions.",
+      detail: "Things shipped · things scrapped · things learned",
+    },
+    {
+      number: "07",
+      category: "A PERSONAL BEST",
+      line1: "A little more room",
+      line2: "for the good stuff.",
+      detail: "More walks · slower mornings · better questions",
+    },
+    {
+      number: "08",
+      category: "NEXT UP",
+      line1: "Taking the good parts",
+      line2: "with me.",
+      detail: "Onward into 2027 →",
+    },
   ];
 
   try {
@@ -93,10 +334,13 @@ const entries = [
     const rootStyles = getComputedStyle(document.documentElement);
     const colors = {
       surface: rootStyles.getPropertyValue("--color-surface").trim() || "#fff",
-      text: rootStyles.getPropertyValue("--color-text-primary").trim() || "#191c19",
-      muted: rootStyles.getPropertyValue("--color-text-muted").trim() || "#686e68",
+      text:
+        rootStyles.getPropertyValue("--color-text-primary").trim() || "#191c19",
+      muted:
+        rootStyles.getPropertyValue("--color-text-muted").trim() || "#686e68",
       accent: rootStyles.getPropertyValue("--color-accent").trim() || "#315fea",
-      border: rootStyles.getPropertyValue("--color-border-soft").trim() || "#dfe1dc",
+      border:
+        rootStyles.getPropertyValue("--color-border-soft").trim() || "#dfe1dc",
     };
     const shadowCanvas = document.createElement("canvas");
     shadowCanvas.width = 1400;
@@ -136,8 +380,13 @@ const entries = [
     };
     let cardViews: CardView[] = [];
     let scrollProgress = 0;
+    let nativeScrollProgress = 0;
+    let initialRevealProgress = 0;
     let frame = 0;
     let ready = false;
+    let sceneViewHeight = 1;
+    let sceneViewWidth = 1;
+    let sceneCardWidth = 1;
 
     const paintCard = (view: CardView, blur: number) => {
       const { canvas: cardCanvas, context: ctx, index } = view;
@@ -175,7 +424,12 @@ const entries = [
       view.blur = blur;
     };
 
-    const createCardGeometry = (width: number, height: number, radius: number, halfArc: number) => {
+    const createCardGeometry = (
+      width: number,
+      height: number,
+      radius: number,
+      halfArc: number,
+    ) => {
       const columns = 48;
       const rows = 10;
       const positions: number[] = [];
@@ -205,7 +459,10 @@ const entries = [
         }
       }
       const geometry = new THREE.BufferGeometry();
-      geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+      geometry.setAttribute(
+        "position",
+        new THREE.Float32BufferAttribute(positions, 3),
+      );
       geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
       geometry.setIndex(indices);
       geometry.computeVertexNormals();
@@ -214,30 +471,59 @@ const entries = [
 
     const renderScene = () => {
       frame = 0;
-      const angle = -scrollProgress * Math.PI * 2;
+      const cardSpacing = sceneCardWidth * 1.2;
+      const pathTravel =
+        sceneViewWidth +
+        sceneCardWidth * 2 +
+        (cardViews.length - 1) * cardSpacing;
+      const scrollDistance = scrollProgress * pathTravel;
+      const startX = -sceneViewWidth / 2 - sceneCardWidth;
+      const pathDepth = sceneCardWidth * 0.35;
+      const cardAngle = (index: number) =>
+        -Math.PI / 2 +
+        ((scrollDistance - index * cardSpacing) / cardSpacing) *
+          ((Math.PI * 19) / 90);
       const sorted = [...cardViews].sort((a, b) => {
-        const depthA = Math.cos(angle + a.index * Math.PI / 4);
-        const depthB = Math.cos(angle + b.index * Math.PI / 4);
-        return depthA - depthB;
+        return Math.cos(cardAngle(a.index)) - Math.cos(cardAngle(b.index));
       });
       sorted.forEach((view) => {
-        const theta = angle + view.index * Math.PI / 4;
+        const theta = cardAngle(view.index);
         const facing = Math.cos(theta);
-        view.group.visible = facing > 0;
+        const laneDistance = scrollDistance - view.index * cardSpacing;
+        const cardX = startX + laneDistance;
+        view.group.visible =
+          cardX > -sceneViewWidth / 2 - sceneCardWidth &&
+          cardX < sceneViewWidth / 2 + sceneCardWidth;
         if (!view.group.visible) return;
         view.group.position.set(
-          Math.sin(theta) * view.group.userData.radius,
-          0,
-          Math.cos(theta) * view.group.userData.radius,
+          cardX,
+          Math.sin(theta) * sceneViewHeight * 0.34,
+          Math.cos(theta) * pathDepth,
         );
-        view.group.rotation.y = theta;
-        view.material.opacity = Math.min(1, Math.max(0, facing / 0.38));
+        view.group.rotation.x = theta;
+        view.group.rotation.y = 0;
+        view.group.rotation.z = Math.cos(theta) * 0.14;
+        view.material.opacity = THREE.MathUtils.smoothstep(facing, -0.35, 0.55);
         view.material.depthWrite = view.material.opacity > 0.98;
         view.shadowMaterial.opacity = view.material.opacity * 0.18;
-        const distance = Math.abs(Math.atan2(Math.sin(theta), Math.cos(theta)));
-        const blur = Math.pow(Math.min(distance / (Math.PI / 2), 1), 1.5) * 7;
+        const angleDistance = Math.abs(
+          Math.atan2(Math.sin(theta), Math.cos(theta)),
+        );
+        const blur =
+          Math.pow(Math.min(angleDistance / (Math.PI / 2), 1), 1.5) * 7;
         if (Math.abs(blur - view.blur) > 0.35) paintCard(view, blur);
       });
+      if (yearTitle?.classList.contains("is-scene-title")) {
+        finalDigits.forEach((digit, index) => {
+          const exit = THREE.MathUtils.clamp(
+            (scrollProgress - 0.91 - index * 0.008) / 0.08,
+            0,
+            1,
+          );
+          digit.style.transform = `translate3d(0, ${-exit * 125}%, 0)`;
+          digit.style.opacity = `${1 - exit}`;
+        });
+      }
       renderer.render(scene, camera);
     };
 
@@ -245,7 +531,7 @@ const entries = [
       if (!frame) frame = requestAnimationFrame(renderScene);
     };
 
-    const rebuildScene = async (showProgress = false) => {
+    const rebuildScene = async () => {
       const bounds = canvas.getBoundingClientRect();
       const width = Math.max(bounds.width, 1);
       const height = Math.max(bounds.height, 1);
@@ -254,23 +540,32 @@ const entries = [
       camera.aspect = aspect;
       camera.updateProjectionMatrix();
 
-      cardViews.forEach(({ group, mesh, texture, material, shadowMaterial }) => {
-        cards.remove(group);
-        mesh.geometry.dispose();
-        texture.dispose();
-        material.dispose();
-        shadowMaterial.dispose();
-      });
+      cardViews.forEach(
+        ({ group, mesh, texture, material, shadowMaterial }) => {
+          cards.remove(group);
+          mesh.geometry.dispose();
+          texture.dispose();
+          material.dispose();
+          shadowMaterial.dispose();
+        },
+      );
       cardViews = [];
 
       const cameraDepth = 6.2;
-      const viewHeight = 2 * cameraDepth * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const viewHeight =
+        2 * cameraDepth * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       const viewWidth = viewHeight * aspect;
-      const cardWidth = Math.min(viewWidth * (aspect < 0.8 ? 0.86 : 0.45), viewHeight * 0.8);
+      sceneViewHeight = viewHeight;
+      sceneViewWidth = viewWidth;
+      const cardWidth = Math.min(
+        viewWidth * (aspect < 0.8 ? 0.78 : 0.36),
+        viewHeight * 0.7,
+      );
       const cardHeight = cardWidth * (952 / 1400);
-      const halfArc = Math.PI / 8 - 0.025;
+      sceneCardWidth = cardWidth;
+      const halfArc = (Math.PI / 8 - 0.025) * 0.74;
       const ringRadius = cardWidth / (2 * Math.sin(halfArc));
-      camera.position.set(0, 0, ringRadius + cameraDepth);
+      camera.position.set(0, 0, cameraDepth);
       camera.lookAt(0, 0, 0);
 
       for (const [index] of entries.entries()) {
@@ -292,7 +587,12 @@ const entries = [
           depthWrite: true,
           toneMapped: false,
         });
-        const geometry = createCardGeometry(cardWidth, cardHeight, ringRadius, halfArc);
+        const geometry = createCardGeometry(
+          cardWidth,
+          cardHeight,
+          ringRadius,
+          halfArc,
+        );
         const mesh = new THREE.Mesh(geometry, material);
         mesh.renderOrder = 1;
         const shadowMaterial = new THREE.MeshBasicMaterial({
@@ -309,39 +609,84 @@ const entries = [
         shadowMesh.scale.set(1.075, 1.075, 1);
         shadowMesh.renderOrder = 0;
         const group = new THREE.Group();
-        group.userData.radius = ringRadius;
         group.add(shadowMesh, mesh);
         cards.add(group);
-        const view: CardView = { group, mesh, material, shadowMesh, shadowMaterial, texture, canvas: textureCanvas, context, index, blur: -1 };
+        const view: CardView = {
+          group,
+          mesh,
+          material,
+          shadowMesh,
+          shadowMaterial,
+          texture,
+          canvas: textureCanvas,
+          context,
+          index,
+          blur: -1,
+        };
         cardViews.push(view);
         paintCard(view, 0);
-        if (showProgress) {
-          setLoadingProgress(25 + ((index + 1) / entries.length) * 65);
-          await nextFrame();
-          await new Promise<void>((resolve) => window.setTimeout(resolve, 180));
-        }
+        setLoadingProgress(25 + ((index + 1) / entries.length) * 65);
+        await nextFrame();
+        await new Promise<void>((resolve) => window.setTimeout(resolve, 160));
       }
       queueRender();
     };
 
     const updateScroll = () => {
       const range = section.getBoundingClientRect().height - window.innerHeight;
-      scrollProgress = range > 0
-        ? Math.max(0, Math.min(1, -section.getBoundingClientRect().top / range))
-        : 0;
+      nativeScrollProgress =
+        range > 0
+          ? Math.max(
+              0,
+              Math.min(1, -section.getBoundingClientRect().top / range),
+            )
+          : 0;
+      scrollProgress =
+        initialRevealProgress +
+        nativeScrollProgress * (1 - initialRevealProgress);
       queueRender();
     };
 
-    document.fonts.ready.then(() => {
+    const revealInitialFlow = () =>
+      new Promise<void>((resolve) => {
+        const duration = 1400;
+        const target = 0.18;
+        const startedAt = performance.now();
+        const step = (now: number) => {
+          const progress = Math.min(1, (now - startedAt) / duration);
+          initialRevealProgress =
+            THREE.MathUtils.smoothstep(progress, 0, 1) * target;
+          updateScroll();
+          if (progress < 1) requestAnimationFrame(step);
+          else resolve();
+        };
+        requestAnimationFrame(step);
+      });
+
+    document.fonts.ready.then(async () => {
+      await new Promise<void>((resolve) => window.setTimeout(resolve, 850));
+      yearTitle?.classList.add("is-intro-complete");
       setLoadingProgress(20);
       ready = true;
-      void rebuildScene(true).then(async () => {
+      void rebuildScene().then(async () => {
         updateScroll();
         await nextFrame();
-        dismissLoadingScreen();
+        await dismissLoadingScreen();
+        if (
+          nativeScrollProgress < 0.005 &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          await revealInitialFlow();
+        }
       });
     });
-    window.addEventListener("resize", () => { if (ready) void rebuildScene(); }, { passive: true });
+    window.addEventListener(
+      "resize",
+      () => {
+        if (ready) void rebuildScene();
+      },
+      { passive: true },
+    );
     window.addEventListener("scroll", updateScroll, { passive: true });
   } catch (error) {
     console.error("Unable to start the year in review WebGL scene", error);
@@ -351,23 +696,168 @@ const entries = [
 </script>
 
 <style>
-  .loading-screen { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; background: var(--color-surface-subtle); opacity: 1; transition: opacity 360ms ease; }
-  .loading-screen.is-loaded { opacity: 0; pointer-events: none; }
-  .loading-meter { position: relative; width: 112px; aspect-ratio: 1; display: grid; place-items: center; }
-  .loading-meter svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-  .loading-meter circle { fill: none; stroke-width: 2; }
-  .loading-track { stroke: var(--color-border); }
-  .loading-progress { stroke: var(--color-accent); stroke-linecap: round; stroke-dasharray: 276.46; stroke-dashoffset: 276.46; transition: stroke-dashoffset 180ms ease; }
-  .loading-meter span { color: var(--color-text-primary); font: 12px/1 var(--font-mono); font-variant-numeric: tabular-nums; }
-  .year-page { min-height: 100svh; overflow: clip; color: var(--color-text-primary); background: var(--color-surface-subtle); }
-  .page-head { position: fixed; z-index: 2; top: 28px; left: clamp(1.25rem, 4.2vw, 4.5rem); }
-  .orbit-section { height: 310svh; position: relative; background: var(--color-surface-subtle); }
-  .orbit-sticky { height: 100svh; min-height: 620px; position: sticky; top: 0; overflow: hidden; isolation: isolate; }
-  .orbit-canvas { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; }
-  .webgl-fallback { position: absolute; left: 1.25rem; bottom: 110px; font-size: 12px; }
-  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .loading-screen {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: transparent;
+    opacity: 1;
+    pointer-events: none;
+  }
+  .loading-screen.is-leaving {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 420ms ease;
+  }
+  .loading-title {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: 100vw;
+    height: 1em;
+    transform: translate(-50%, -50%);
+    color: var(--color-text-primary);
+    font: 600 clamp(8rem, 30vw, 40rem)/0.8 var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.015em;
+    white-space: nowrap;
+  }
+  .loading-title.is-scene-title {
+    pointer-events: none;
+  }
+  .year-word {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .year-word-final [data-year-character] {
+    opacity: 0;
+    transform: translate3d(0, 125%, 0);
+  }
+  .year-digit {
+    position: relative;
+    display: block;
+    flex: 0 0 0.68em;
+    width: 0.68em;
+    height: 1em;
+    overflow: hidden;
+  }
+  .year-digit > span {
+    position: absolute;
+    inset: 0;
+    display: block;
+    line-height: 0.8em;
+  }
+  .counter-character {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    will-change: transform, opacity;
+  }
+  .loading-title:not(.is-intro-complete) .counter-character {
+    opacity: 0;
+    transform: translate3d(0, 110%, 0);
+    animation: year-digit-rise 620ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+    animation-delay: var(--digit-delay);
+  }
+  @keyframes year-digit-rise {
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+  .year-page {
+    min-height: 100svh;
+    overflow: clip;
+    color: var(--color-text-primary);
+    background: var(--color-surface-subtle);
+  }
+  .page-head {
+    position: fixed;
+    z-index: 2;
+    top: 28px;
+    right: clamp(1.25rem, 4.2vw, 4.5rem);
+    left: clamp(1.25rem, 4.2vw, 4.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .page-head-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--color-text-muted);
+    font: 400 0.75rem/1 var(--font-mono);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+  .page-head-year {
+    display: grid;
+    grid-template: repeat(2, 1fr) / repeat(2, 1fr);
+    width: 1.5rem;
+    aspect-ratio: 1;
+    margin-left: auto;
+    font: 500 0.6875rem/1 var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  .page-head-year span {
+    display: grid;
+    place-items: center;
+  }
+  .orbit-section {
+    height: 310svh;
+    position: relative;
+    background: var(--color-surface-subtle);
+  }
+  .orbit-sticky {
+    height: 100svh;
+    min-height: 620px;
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .orbit-canvas {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+  }
+  .webgl-fallback {
+    position: absolute;
+    left: 1.25rem;
+    bottom: 110px;
+    font-size: 12px;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
   @media (max-width: 700px) {
-    .orbit-section { height: 260svh; }
-    .orbit-sticky { min-height: 540px; }
+    .loading-title {
+      font-size: clamp(7rem, 30vw, 40rem);
+    }
+    .orbit-section {
+      height: 260svh;
+    }
+    .orbit-sticky {
+      min-height: 540px;
+    }
   }
 </style>
