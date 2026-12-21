@@ -489,6 +489,10 @@ const iconPaths = {
   }));
 
   const mobileQuery = window.matchMedia("(max-width: 700px)");
+  const isSafari =
+    /^((?!chrome|chromium|android|crios|fxios|edgios|opios).)*safari/i.test(
+      navigator.userAgent,
+    );
   let webglStarted = false;
   const startWebGL = () => {
     if (webglStarted) return;
@@ -502,7 +506,9 @@ const iconPaths = {
       });
       renderer.setClearColor(0x000000, 0);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+      renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio || 1, isSafari ? 1.25 : 1.5),
+      );
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
@@ -565,7 +571,6 @@ const iconPaths = {
         canvas: HTMLCanvasElement;
         context: CanvasRenderingContext2D;
         index: number;
-        blur: number;
       };
       let cardViews: CardView[] = [];
       let scrollProgress = 0;
@@ -577,7 +582,7 @@ const iconPaths = {
       let sceneViewWidth = 1;
       let sceneCardWidth = 1;
 
-      const paintCard = (view: CardView, blur: number) => {
+      const paintCard = (view: CardView) => {
         const { canvas: cardCanvas, context: ctx, index } = view;
         const entry = entries[index];
         ctx.clearRect(0, 0, cardCanvas.width, cardCanvas.height);
@@ -588,7 +593,6 @@ const iconPaths = {
         ctx.save();
         ctx.clip();
         ctx.scale(2, 2);
-        ctx.filter = blur > 0.05 ? `blur(${blur}px)` : "none";
 
         const drawIcon = (
           pathData: string,
@@ -676,7 +680,6 @@ const iconPaths = {
         ctx.lineWidth = 4;
         ctx.stroke();
         view.texture.needsUpdate = true;
-        view.blur = blur;
       };
 
       const createCardGeometry = (
@@ -765,12 +768,6 @@ const iconPaths = {
           );
           view.material.depthWrite = view.material.opacity > 0.98;
           view.shadowMaterial.opacity = view.material.opacity * 0.18;
-          const angleDistance = Math.abs(
-            Math.atan2(Math.sin(theta), Math.cos(theta)),
-          );
-          const blur =
-            Math.pow(Math.min(angleDistance / (Math.PI / 2), 1), 1.5) * 2;
-          if (Math.abs(blur - view.blur) > 0.35) paintCard(view, blur);
         });
         if (yearTitle?.classList.contains("is-scene-title")) {
           finalDigits.forEach((digit, index) => {
@@ -864,6 +861,7 @@ const iconPaths = {
             opacity: 0.18,
           });
           const shadowMesh = new THREE.Mesh(geometry, shadowMaterial);
+          shadowMesh.visible = !isSafari;
           shadowMesh.position.set(0, -0.045, -0.035);
           shadowMesh.scale.set(1.075, 1.075, 1);
           shadowMesh.renderOrder = 0;
@@ -880,11 +878,11 @@ const iconPaths = {
             canvas: textureCanvas,
             context,
             index,
-            blur: -1,
           };
           cardViews.push(view);
-          paintCard(view, 0);
+          paintCard(view);
           if (showProgress) {
+            renderer.initTexture(texture);
             setLoadingProgress(25 + ((index + 1) / entries.length) * 65);
             await nextFrame();
             await new Promise<void>((resolve) =>
