@@ -1,7 +1,22 @@
 ---
-import LogoMark from "./LogoMark.astro";
+import { cn } from "../helpers/cn";
+import { text } from "../styles/text.styles";
 
-const stats = [
+interface Stat {
+  number: string;
+  category: string;
+  value: string;
+  label: string;
+  prefix?: string;
+  icon: "merge" | "pull-request";
+  details: {
+    value: string;
+    label: string;
+    icon?: "add" | "subtract";
+  }[];
+}
+
+const stats: Stat[] = [
   {
     number: "01",
     category: "ACROSS TWO TEAMS",
@@ -109,22 +124,6 @@ const iconPaths = {
     class="loading-screen pointer-events-none fixed inset-0 z-20 grid place-items-center overflow-hidden bg-transparent opacity-100"
     data-loading-screen
   ></div>
-  <header class="fixed top-7 right-[clamp(1.25rem,4.2vw,4.5rem)] left-[clamp(1.25rem,4.2vw,4.5rem)] z-2 flex items-center justify-between">
-    <LogoMark />
-    <span class="absolute left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-xs leading-none tracking-[0.08em] text-text-muted">
-      YEAR IN REVIEW
-    </span>
-    <span
-      class="ml-auto grid aspect-square w-6 grid-cols-2 grid-rows-2 text-center font-mono text-[0.6875rem] font-medium leading-none tabular-nums"
-      aria-label="2026"
-    >
-      <span class="grid place-items-center">2</span>
-      <span class="grid place-items-center">0</span>
-      <span class="grid place-items-center">2</span>
-      <span class="grid place-items-center">6</span>
-    </span>
-  </header>
-
   <section
     class="orbit-section relative h-[310svh] bg-surface-subtle max-[700px]:h-auto"
     style="--yir-green: #2e7d4f; --yir-red: #b54850; --yir-purple: #8250df"
@@ -203,9 +202,50 @@ const iconPaths = {
       ></canvas>
       <div class="mobile-cards hidden max-[700px]:grid">
         <div class="grid gap-4 px-5 pt-24 pb-16">
+          <h1
+            class={cn(
+              "mb-2 font-sans font-semibold tabular-nums",
+              "text-[clamp(8rem,30vw,40rem)] leading-[0.8] tracking-[0.015em]",
+              "text-text-primary",
+            )}
+            aria-label="2026"
+            data-mobile-year-title
+          >
+            {(["2", "0", "2", "6"] as const).map((digit) => (
+              <span
+                class={cn(
+                  "inline-block overflow-hidden align-bottom",
+                  "py-[0.08em] -my-[0.08em]",
+                )}
+                aria-hidden="true"
+              >
+                <span class="mobile-year-digit inline-block">{digit}</span>
+              </span>
+            ))}
+          </h1>
+          <aside
+            class={cn(
+              "mb-2 flex items-start gap-2 rounded-xl border",
+              "border-accent/25 bg-accent/5 px-4 py-3",
+              "text-text-primary",
+            )}
+            data-mobile-warning
+          >
+            <span
+              class={cn("mt-1.25 h-2 w-2 shrink-0 rounded-full", "bg-accent")}
+              aria-hidden="true"
+            ></span>
+            <p class={cn(text({ size: "sm" }), "leading-snug")}>
+              <span class="font-medium">For the full experience</span>
+              <span class="mt-0.75 block text-text-muted">
+                Visit this year in review on a desktop computer.
+              </span>
+            </p>
+          </aside>
           {stats.map((stat) => (
             <article
-              class="mobile-card flex aspect-[1400/952] flex-col rounded-2xl border border-border-soft bg-surface p-5 text-text-primary shadow-sm"
+              class="mobile-card flex aspect-1400/952 flex-col rounded-2xl border border-border-soft bg-surface p-5 text-text-primary shadow-sm"
+              data-mobile-card
               data-stat-card
               data-number={stat.number}
               data-category={stat.category}
@@ -221,7 +261,7 @@ const iconPaths = {
                 {stat.icon === "merge" ? (
                   <svg
                     data-main-icon
-                    class="h-5 w-5 shrink-0 fill-current text-[var(--yir-purple)]"
+                    class="h-5 w-5 shrink-0 fill-current text-(--yir-purple)"
                     viewBox="0 0 24 24"
                     aria-hidden="true"
                   >
@@ -230,7 +270,7 @@ const iconPaths = {
                 ) : (
                   <svg
                     data-main-icon
-                    class="h-5 w-5 shrink-0 fill-current text-[var(--yir-purple)]"
+                    class="h-5 w-5 shrink-0 fill-current text-(--yir-purple)"
                     viewBox="0 0 24 24"
                     aria-hidden="true"
                   >
@@ -242,7 +282,7 @@ const iconPaths = {
                 <p class="flex items-center text-[clamp(3rem,14vw,5rem)] font-medium leading-none tracking-[-0.065em] tabular-nums">
                   {stat.prefix && (
                     <svg
-                      class="mr-1 h-[0.62em] w-[0.62em] shrink-0 fill-current text-[var(--yir-green)]"
+                      class="mr-1 h-[0.62em] w-[0.62em] shrink-0 fill-current text-(--yir-green)"
                       viewBox="0 0 24 24"
                       aria-hidden="true"
                     >
@@ -265,7 +305,7 @@ const iconPaths = {
                   >
                     {detail.icon === "add" && (
                       <svg
-                        class="h-4 w-4 shrink-0 translate-y-0.5 fill-current text-[var(--yir-green)]"
+                        class="h-4 w-4 shrink-0 translate-y-0.5 fill-current text-(--yir-green)"
                         viewBox="0 0 24 24"
                         aria-hidden="true"
                       >
@@ -274,7 +314,7 @@ const iconPaths = {
                     )}
                     {detail.icon === "subtract" && (
                       <svg
-                        class="h-4 w-4 shrink-0 translate-y-0.5 fill-current text-[var(--yir-red)]"
+                        class="h-4 w-4 shrink-0 translate-y-0.5 fill-current text-(--yir-red)"
                         viewBox="0 0 24 24"
                         aria-hidden="true"
                       >
@@ -292,11 +332,6 @@ const iconPaths = {
               </div>
             </article>
           ))}
-          <p class="max-w-xl text-xs leading-relaxed text-text-muted">
-            COA figures cover Jan 1–Dec 17. BreakLine local history runs through
-            Mar 18 (platform) and Feb 26 (website). BreakLine line totals use
-            commit diffs; COA uses merged PR diffs.
-          </p>
         </div>
       </div>
       <ol class="sr-only max-[700px]:hidden">
@@ -327,6 +362,16 @@ const iconPaths = {
   const loadingScreen = document.querySelector<HTMLElement>(
     "[data-loading-screen]",
   );
+  const lockPageScroll = () => {
+    if (!loadingScreen) return;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+  };
+  const unlockPageScroll = () => {
+    document.documentElement.style.removeProperty("overflow");
+    document.body.style.removeProperty("overflow");
+  };
+  lockPageScroll();
   const yearTitle = document.querySelector<HTMLElement>("[data-year-title]");
   const counterWord = yearTitle?.querySelector<HTMLElement>(
     "[data-counter-word]",
@@ -420,7 +465,10 @@ const iconPaths = {
     window.dispatchEvent(new Event("scroll"));
     if (loadingScreen) {
       loadingScreen.classList.add("is-leaving");
-      window.setTimeout(() => loadingScreen.remove(), 420);
+      window.setTimeout(() => {
+        loadingScreen.remove();
+        unlockPageScroll();
+      }, 420);
     }
   };
   const nextFrame = () =>
@@ -944,6 +992,7 @@ const iconPaths = {
   const syncViewportMode = () => {
     if (mobileQuery.matches) {
       loadingScreen?.remove();
+      unlockPageScroll();
       yearTitle?.setAttribute("aria-label", "2026");
       yearTitle?.setAttribute("role", "img");
     } else if (webglStarted) {

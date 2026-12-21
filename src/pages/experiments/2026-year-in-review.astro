@@ -1,0 +1,88 @@
+---
+import YearInReviewLayout from "../../layouts/YearInReviewLayout.astro";
+import YirOrbit from "../../components/YirOrbit.astro";
+import { createMetaTitle } from "../../helpers/seo.helpers";
+---
+
+<YearInReviewLayout
+  title={createMetaTitle("2026 year in review")}
+  description="An independently made collection of moments from 2026."
+>
+  <YirOrbit />
+
+  <article class="year-story relative z-3 mx-auto mt-12 grid w-full max-w-4xl gap-6 px-5 py-0 text-base leading-normal text-text-primary sm:px-8 sm:text-[20px] md:gap-10">
+    <header class="story-block mx-auto grid w-full max-w-[68ch] gap-4 sm:gap-6">
+      <h1 class="story-title text-3xl font-medium leading-[1.02] tracking-tighter sm:text-7xl">
+        The shape of a year
+      </h1>
+      <p class="text-[18px] leading-[1.4] text-text-muted sm:text-[20px]">
+        A year is rarely a straight line. It is a collection of small
+        beginnings, unexpected turns, and the people and places that make the
+        days feel like they belong to you.
+      </p>
+    </header>
+
+    <section class="story-block mx-auto grid w-full max-w-[68ch] gap-4 sm:gap-6">
+      <h2 class="text-xl font-medium leading-tight tracking-[-0.035em] sm:text-4xl">
+        Making things, making progress
+      </h2>
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere
+        erat a ante venenatis dapibus posuere velit aliquet. Morbi leo risus,
+        porta ac consectetur ac, vestibulum at eros. The best work this year
+        came from staying curious, giving ideas room to change, and returning to
+        the details one more time.
+      </p>
+      <p>
+        Some projects moved quickly; others asked for patience. Along the way,
+        there were new tools to learn, good questions to follow, and plenty of
+        drafts that became something better after a little distance.
+      </p>
+    </section>
+
+    <section class="story-block mx-auto grid w-full max-w-[68ch] gap-4 sm:gap-6">
+      <h2 class="text-xl font-medium leading-tight tracking-[-0.035em] sm:text-4xl">
+        Room for everything else
+      </h2>
+      <p>
+        Outside the work, the year was made of ordinary things: long walks,
+        familiar meals, new corners of town, and conversations that ran past the
+        time either of us meant to leave. They did not always look like
+        milestones, but they gave the months their texture.
+      </p>
+      <p>
+        There was more to notice when I slowed down. A quiet morning could reset
+        a busy week; a small plan could turn into an afternoon worth
+        remembering. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      </p>
+    </section>
+
+    <section class="story-block mx-auto grid w-full max-w-[68ch] gap-4 sm:gap-6">
+      <h2 class="text-xl font-medium leading-tight tracking-[-0.035em] sm:text-4xl">
+        Taking the good parts forward
+      </h2>
+      <p>
+        Not everything needs a resolution to be worth carrying forward. I want
+        to keep making space for the people who make a day brighter, the work
+        that keeps me learning, and the kind of momentum that leaves room to
+        breathe.
+      </p>
+      <p>
+        Here is to another year of paying attention, following through, and
+        finding out what comes next.
+      </p>
+    </section>
+  </article>
+
+  <div
+    class="story-block mx-auto mt-32 mb-24 w-full overflow-hidden text-center"
+    aria-label="2027"
+  >
+    <div class="story-year whitespace-nowrap font-sans text-[clamp(8rem,30vw,40rem)] font-semibold leading-[0.8] tracking-[0.015em] text-text-primary tabular-nums">
+      <span class="story-year-digit inline-block">2</span>
+      <span class="story-year-digit inline-block">0</span>
+      <span class="story-year-digit inline-block">2</span>
+      <span class="story-year-digit inline-block">7</span>
+    </div>
+  </div>
+</YearInReviewLayout>
