@@ -1,74 +1,140 @@
 ---
 import LogoMark from "./LogoMark.astro";
 
-const entries = [
+const stats = [
   {
     number: "01",
-    category: "THE WORK",
-    title: "A year of making things that matter.",
-    detail: "12 launches · 4 long nights · 1 very good team",
+    category: "ACROSS TWO TEAMS",
+    value: "230",
+    label: "PRs merged",
+    icon: "merge",
+    details: [
+      { value: "144", label: "COA" },
+      { value: "86", label: "BreakLine" },
+    ],
   },
   {
     number: "02",
-    category: "IN THE STUDIO",
-    title: "Small details. Surprisingly big feelings.",
-    detail: "Design systems · better defaults · fewer tabs",
+    category: "COA · GITHUB",
+    value: "144",
+    label: "PRs merged",
+    icon: "pull-request",
+    details: [
+      { value: "143", label: "cosmos" },
+      { value: "1", label: "api-integrations" },
+    ],
   },
   {
     number: "03",
-    category: "THE INTERNET",
-    title: "Less noise, more things worth keeping.",
-    detail: "A reading list that got out of hand",
+    category: "COA · DELIVERY",
+    value: "181",
+    label: "Story points",
+    icon: "pull-request",
+    details: [
+      { value: "83", label: "tickets complete" },
+      { value: "79", label: "estimated" },
+    ],
   },
   {
     number: "04",
-    category: "OUT THERE",
-    title: "A change of scenery changes everything.",
-    detail: "8 cities · 14,203 photos · 1 lost hat",
+    category: "COA · COLLABORATION",
+    value: "166",
+    label: "PRs reviewed",
+    icon: "pull-request",
+    details: [
+      { value: "419", label: "median PR lines" },
+      { value: "18.3h", label: "median merge time" },
+    ],
   },
   {
     number: "05",
-    category: "GOOD COMPANY",
-    title: "The best work was never done alone.",
-    detail: "New collaborators · old friends · open doors",
+    category: "BREAKLINE · GITHUB",
+    value: "86",
+    label: "PRs merged",
+    icon: "pull-request",
+    details: [
+      { value: "64", label: "platform" },
+      { value: "22", label: "website" },
+    ],
   },
   {
     number: "06",
-    category: "LEARNING",
-    title: "Curiosity kept finding new directions.",
-    detail: "Things shipped · things scrapped · things learned",
+    category: "BREAKLINE · CODE",
+    value: "483",
+    label: "Commits authored",
+    icon: "merge",
+    details: [
+      { value: "379", label: "platform" },
+      { value: "104", label: "website" },
+    ],
   },
   {
     number: "07",
-    category: "A PERSONAL BEST",
-    title: "A little more room for the good stuff.",
-    detail: "More walks · slower mornings · better questions",
+    category: "COA · GITHUB DIFF",
+    prefix: "+",
+    value: "31,592",
+    label: "Net lines of code",
+    icon: "pull-request",
+    details: [
+      { value: "86,276", label: "added", icon: "add" },
+      { value: "54,684", label: "removed", icon: "subtract" },
+    ],
   },
   {
     number: "08",
-    category: "NEXT UP",
-    title: "Taking the good parts with me.",
-    detail: "Onward into 2027 →",
+    category: "BREAKLINE · GITHUB DIFF",
+    prefix: "+",
+    value: "13,968",
+    label: "Net lines of code",
+    icon: "merge",
+    details: [
+      { value: "47,712", label: "added", icon: "add" },
+      { value: "33,744", label: "removed", icon: "subtract" },
+    ],
   },
 ];
+
+const iconPaths = {
+  merge:
+    "M7.105 8.79A3 3 0 0 0 10 11h4a5 5 0 0 1 4.927 4.146A3.001 3.001 0 1 1 18 15a3 3 0 0 0-4-2h-4a4.98 4.98 0 0 1-3-1v3.17a3.001 3.001 0 1 1-2 0V8.83a3.001 3.001 0 1 1 2.105-.04M6 7a1 1 0 1 0 0-2a1 1 0 0 0 0 2m0 12a1 1 0 1 0 0-2a1 1 0 0 0 0 2m12 0a1 1 0 1 0 0-2a1 1 0 0 0 0 2",
+  pullRequest:
+    "M15 5h2a2 2 0 0 1 2 2v8.17a3.001 3.001 0 1 1-2 0V7h-2v3l-4.5-4L15 2zM5 8.83a3.001 3.001 0 1 1 2 0v6.34a3.001 3.001 0 1 1-2 0zM6 7a1 1 0 1 0 0-2a1 1 0 0 0 0 2m0 12a1 1 0 1 0 0-2a1 1 0 0 0 0 2m12 0a1 1 0 1 0 0-2a1 1 0 0 0 0 2",
+  add: "M11 11V5h2v6h6v2h-6v6h-2v-6H5v-2z",
+  subtract: "M5 11h14v2H5z",
+};
 ---
 
-<main class="year-page">
-  <div class="loading-screen" data-loading-screen></div>
-  <header class="page-head">
+<main class="min-h-svh overflow-clip bg-surface-subtle text-text-primary">
+  <div
+    class="loading-screen pointer-events-none fixed inset-0 z-20 grid place-items-center overflow-hidden bg-transparent opacity-100"
+    data-loading-screen
+  ></div>
+  <header class="fixed top-7 right-[clamp(1.25rem,4.2vw,4.5rem)] left-[clamp(1.25rem,4.2vw,4.5rem)] z-2 flex items-center justify-between">
     <LogoMark />
-    <span class="page-head-title">YEAR IN REVIEW</span>
-    <span class="page-head-year" aria-label="2026">
-      <span>2</span>
-      <span>0</span>
-      <span>2</span>
-      <span>6</span>
+    <span class="absolute left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-xs leading-none tracking-[0.08em] text-text-muted">
+      YEAR IN REVIEW
+    </span>
+    <span
+      class="ml-auto grid aspect-square w-6 grid-cols-2 grid-rows-2 text-center font-mono text-[0.6875rem] font-medium leading-none tabular-nums"
+      aria-label="2026"
+    >
+      <span class="grid place-items-center">2</span>
+      <span class="grid place-items-center">0</span>
+      <span class="grid place-items-center">2</span>
+      <span class="grid place-items-center">6</span>
     </span>
   </header>
 
-  <section class="orbit-section" aria-label="2026 year in review">
-    <div class="orbit-sticky">
-      <div class="loading-title" data-year-title>
+  <section
+    class="orbit-section relative h-[310svh] bg-surface-subtle max-[700px]:h-auto"
+    style="--yir-green: #2e7d4f; --yir-red: #b54850; --yir-purple: #8250df"
+    aria-label="2026 year in review"
+  >
+    <div class="orbit-sticky sticky top-0 isolate h-svh min-h-155 overflow-hidden max-[700px]:relative max-[700px]:h-auto max-[700px]:min-h-0 max-[700px]:overflow-visible">
+      <div
+        class="loading-title absolute top-1/2 left-1/2 z-1 block h-[1em] w-screen -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-center font-sans text-[clamp(8rem,30vw,40rem)] font-semibold leading-[0.8] tracking-[0.015em] text-text-primary tabular-nums max-[700px]:hidden"
+        data-year-title
+      >
         <div
           class="year-word"
           data-counter-word
@@ -131,17 +197,122 @@ const entries = [
           </span>
         </div>
       </div>
-      <canvas class="orbit-canvas" aria-hidden="true"></canvas>
-      <ol class="sr-only">
-        {entries.map((entry) => (
+      <canvas
+        class="orbit-canvas absolute inset-0 z-2 h-full w-full bg-transparent max-[700px]:hidden"
+        aria-hidden="true"
+      ></canvas>
+      <div class="mobile-cards hidden max-[700px]:grid">
+        <div class="grid gap-4 px-5 pt-24 pb-16">
+          {stats.map((stat) => (
+            <article
+              class="mobile-card flex aspect-[1400/952] flex-col rounded-2xl border border-border-soft bg-surface p-5 text-text-primary shadow-sm"
+              data-stat-card
+              data-number={stat.number}
+              data-category={stat.category}
+              data-value={stat.value}
+              data-prefix={stat.prefix ?? ""}
+              data-label={stat.label}
+              data-icon={stat.icon}
+            >
+              <header class="flex items-center justify-between">
+                <p class="font-mono text-[0.625rem] tracking-[0.14em] text-text-muted">
+                  {stat.category}
+                </p>
+                {stat.icon === "merge" ? (
+                  <svg
+                    data-main-icon
+                    class="h-5 w-5 shrink-0 fill-current text-[var(--yir-purple)]"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d={iconPaths.merge} />
+                  </svg>
+                ) : (
+                  <svg
+                    data-main-icon
+                    class="h-5 w-5 shrink-0 fill-current text-[var(--yir-purple)]"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d={iconPaths.pullRequest} />
+                  </svg>
+                )}
+              </header>
+              <div class="my-auto flex flex-col justify-center py-3">
+                <p class="flex items-center text-[clamp(3rem,14vw,5rem)] font-medium leading-none tracking-[-0.065em] tabular-nums">
+                  {stat.prefix && (
+                    <svg
+                      class="mr-1 h-[0.62em] w-[0.62em] shrink-0 fill-current text-[var(--yir-green)]"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d={iconPaths.add} />
+                    </svg>
+                  )}
+                  {stat.value}
+                </p>
+                <h2 class="mt-1 text-base font-medium leading-none text-text-muted">
+                  {stat.label}
+                </h2>
+              </div>
+              <div class="grid grid-cols-2 gap-2 border-t border-border-soft pt-3">
+                {stat.details.map((detail) => (
+                  <div
+                    class="stat-detail flex min-w-0 flex-nowrap items-baseline gap-x-1.5"
+                    data-value={detail.value}
+                    data-label={detail.label}
+                    data-icon={detail.icon ?? ""}
+                  >
+                    {detail.icon === "add" && (
+                      <svg
+                        class="h-4 w-4 shrink-0 translate-y-0.5 fill-current text-[var(--yir-green)]"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d={iconPaths.add} />
+                      </svg>
+                    )}
+                    {detail.icon === "subtract" && (
+                      <svg
+                        class="h-4 w-4 shrink-0 translate-y-0.5 fill-current text-[var(--yir-red)]"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d={iconPaths.subtract} />
+                      </svg>
+                    )}
+                    <span class="text-base font-medium tabular-nums">
+                      {detail.value}
+                    </span>
+                    <small class="whitespace-nowrap text-[0.625rem] text-text-muted">
+                      {detail.label}
+                    </small>
+                  </div>
+                ))}
+              </div>
+            </article>
+          ))}
+          <p class="max-w-xl text-xs leading-relaxed text-text-muted">
+            COA figures cover Jan 1–Dec 17. BreakLine local history runs through
+            Mar 18 (platform) and Feb 26 (website). BreakLine line totals use
+            commit diffs; COA uses merged PR diffs.
+          </p>
+        </div>
+      </div>
+      <ol class="sr-only max-[700px]:hidden">
+        {stats.map((stat) => (
           <li>
-            {entry.category}: {entry.title} {entry.detail}
+            {stat.category}: {stat.prefix}
+            {stat.value} {stat.label}.{" "}
+            {stat.details
+              .map((detail) => `${detail.value} ${detail.label}`)
+              .join(" · ")}
           </li>
         ))}
       </ol>
-      <p class="webgl-fallback" hidden>
-        This browser can’t display the WebGL card view. Your year in review is
-        listed for screen readers.
+      <p class="webgl-fallback absolute bottom-27.5 left-5 text-xs" hidden>
+        This browser can&apos;t display the WebGL card view. Your year in review
+        is listed for screen readers.
       </p>
     </div>
   </section>
@@ -257,475 +428,539 @@ const entries = [
   if (!canvas || !section) throw new Error("Year in review scene is missing");
 
   const entries = [
-    {
-      number: "01",
-      category: "THE WORK",
-      line1: "A year of making",
-      line2: "things that matter.",
-      detail: "12 launches · 4 long nights · 1 very good team",
-    },
-    {
-      number: "02",
-      category: "IN THE STUDIO",
-      line1: "Small details.",
-      line2: "Surprisingly big feelings.",
-      detail: "Design systems · better defaults · fewer tabs",
-    },
-    {
-      number: "03",
-      category: "THE INTERNET",
-      line1: "Less noise, more",
-      line2: "things worth keeping.",
-      detail: "A reading list that got out of hand",
-    },
-    {
-      number: "04",
-      category: "OUT THERE",
-      line1: "A change of scenery",
-      line2: "changes everything.",
-      detail: "8 cities · 14,203 photos · 1 lost hat",
-    },
-    {
-      number: "05",
-      category: "GOOD COMPANY",
-      line1: "The best work was",
-      line2: "never done alone.",
-      detail: "New collaborators · old friends · open doors",
-    },
-    {
-      number: "06",
-      category: "LEARNING",
-      line1: "Curiosity kept finding",
-      line2: "new directions.",
-      detail: "Things shipped · things scrapped · things learned",
-    },
-    {
-      number: "07",
-      category: "A PERSONAL BEST",
-      line1: "A little more room",
-      line2: "for the good stuff.",
-      detail: "More walks · slower mornings · better questions",
-    },
-    {
-      number: "08",
-      category: "NEXT UP",
-      line1: "Taking the good parts",
-      line2: "with me.",
-      detail: "Onward into 2027 →",
-    },
-  ];
+    ...document.querySelectorAll<HTMLElement>("[data-stat-card]"),
+  ].map((card) => ({
+    number: card.dataset.number ?? "",
+    category: card.dataset.category ?? "",
+    value: card.dataset.value ?? "",
+    prefix: card.dataset.prefix ?? "",
+    label: card.dataset.label ?? "",
+    iconPath:
+      card
+        .querySelector<SVGPathElement>("[data-main-icon] path")
+        ?.getAttribute("d") ?? "",
+    details: [...card.querySelectorAll<HTMLElement>(".stat-detail")].map(
+      (detail) => ({
+        value: detail.dataset.value ?? "",
+        label: detail.dataset.label ?? "",
+        icon: detail.dataset.icon ?? "",
+      }),
+    ),
+  }));
 
-  try {
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: true,
-      powerPreference: "high-performance",
-    });
-    renderer.setClearColor(0x000000, 0);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-    const cards = new THREE.Group();
-    scene.add(cards);
-
-    const rootStyles = getComputedStyle(document.documentElement);
-    const colors = {
-      surface: rootStyles.getPropertyValue("--color-surface").trim() || "#fff",
-      text:
-        rootStyles.getPropertyValue("--color-text-primary").trim() || "#191c19",
-      muted:
-        rootStyles.getPropertyValue("--color-text-muted").trim() || "#686e68",
-      accent: rootStyles.getPropertyValue("--color-accent").trim() || "#315fea",
-      border:
-        rootStyles.getPropertyValue("--color-border-soft").trim() || "#dfe1dc",
-    };
-    const shadowCanvas = document.createElement("canvas");
-    shadowCanvas.width = 1400;
-    shadowCanvas.height = 952;
-    const shadowContext = shadowCanvas.getContext("2d");
-    if (!shadowContext) throw new Error("Unable to create card shadow texture");
-    shadowContext.save();
-    shadowContext.shadowColor = "rgba(25, 28, 25, 0.3)";
-    shadowContext.shadowBlur = 42;
-    shadowContext.shadowOffsetY = 22;
-    shadowContext.fillStyle = "#fff";
-    shadowContext.beginPath();
-    shadowContext.roundRect(110, 84, 1180, 784, 36);
-    shadowContext.fill();
-    shadowContext.restore();
-    shadowContext.globalCompositeOperation = "destination-out";
-    shadowContext.beginPath();
-    shadowContext.roundRect(110, 84, 1180, 784, 36);
-    shadowContext.fill();
-    const shadowTexture = new THREE.CanvasTexture(shadowCanvas);
-    shadowTexture.colorSpace = THREE.SRGBColorSpace;
-    shadowTexture.minFilter = THREE.LinearFilter;
-    shadowTexture.magFilter = THREE.LinearFilter;
-    shadowTexture.generateMipmaps = false;
-
-    type CardView = {
-      group: THREE.Group;
-      mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
-      material: THREE.MeshBasicMaterial;
-      shadowMesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
-      shadowMaterial: THREE.MeshBasicMaterial;
-      texture: THREE.CanvasTexture;
-      canvas: HTMLCanvasElement;
-      context: CanvasRenderingContext2D;
-      index: number;
-      blur: number;
-    };
-    let cardViews: CardView[] = [];
-    let scrollProgress = 0;
-    let nativeScrollProgress = 0;
-    let initialRevealProgress = 0;
-    let frame = 0;
-    let ready = false;
-    let sceneViewHeight = 1;
-    let sceneViewWidth = 1;
-    let sceneCardWidth = 1;
-
-    const paintCard = (view: CardView, blur: number) => {
-      const { canvas: cardCanvas, context: ctx, index } = view;
-      const entry = entries[index];
-      ctx.clearRect(0, 0, cardCanvas.width, cardCanvas.height);
-      ctx.beginPath();
-      ctx.roundRect(1, 1, cardCanvas.width - 2, cardCanvas.height - 2, 36);
-      ctx.fillStyle = colors.surface;
-      ctx.fill();
-      ctx.save();
-      ctx.clip();
-      ctx.filter = blur > 0.05 ? `blur(${blur}px)` : "none";
-      ctx.fillStyle = colors.muted;
-      ctx.font = "24px 'Fragment Mono', monospace";
-      ctx.fillText(entry.category, 88, 110);
-      ctx.fillStyle = colors.accent;
-      ctx.fillRect(88, 148, 52, 5);
-      ctx.fillStyle = colors.text;
-      ctx.font = "600 104px 'Uncut Sans', sans-serif";
-      ctx.fillText(entry.line1, 88, 390, 1218);
-      ctx.fillText(entry.line2, 88, 520, 1218);
-      ctx.fillStyle = colors.muted;
-      ctx.font = "26px 'Fragment Mono', monospace";
-      ctx.fillText(entry.detail, 88, 826, 1218);
-      ctx.fillStyle = colors.text;
-      ctx.font = "24px 'Fragment Mono', monospace";
-      ctx.fillText(entry.number, 1260, 110);
-      ctx.restore();
-      ctx.beginPath();
-      ctx.roundRect(1, 1, cardCanvas.width - 2, cardCanvas.height - 2, 36);
-      ctx.strokeStyle = colors.border;
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      view.texture.needsUpdate = true;
-      view.blur = blur;
-    };
-
-    const createCardGeometry = (
-      width: number,
-      height: number,
-      radius: number,
-      halfArc: number,
-    ) => {
-      const columns = 48;
-      const rows = 10;
-      const positions: number[] = [];
-      const uvs: number[] = [];
-      const indices: number[] = [];
-      for (let row = 0; row <= rows; row += 1) {
-        const v = row / rows;
-        const y = (0.5 - v) * height;
-        for (let column = 0; column <= columns; column += 1) {
-          const u = column / columns;
-          const localAngle = (u - 0.5) * 2 * halfArc;
-          positions.push(
-            radius * Math.sin(localAngle),
-            y,
-            radius * (Math.cos(localAngle) - 1),
-          );
-          uvs.push(u, 1 - v);
-        }
-      }
-      for (let row = 0; row < rows; row += 1) {
-        for (let column = 0; column < columns; column += 1) {
-          const a = row * (columns + 1) + column;
-          const b = a + 1;
-          const c = a + columns + 1;
-          const d = c + 1;
-          indices.push(a, c, b, b, c, d);
-        }
-      }
-      const geometry = new THREE.BufferGeometry();
-      geometry.setAttribute(
-        "position",
-        new THREE.Float32BufferAttribute(positions, 3),
-      );
-      geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
-      geometry.setIndex(indices);
-      geometry.computeVertexNormals();
-      return geometry;
-    };
-
-    const renderScene = () => {
-      frame = 0;
-      const cardSpacing = sceneCardWidth * 1.2;
-      const pathTravel =
-        sceneViewWidth +
-        sceneCardWidth * 2 +
-        (cardViews.length - 1) * cardSpacing;
-      const scrollDistance = scrollProgress * pathTravel;
-      const startX = -sceneViewWidth / 2 - sceneCardWidth;
-      const pathDepth = sceneCardWidth * 0.35;
-      const cardAngle = (index: number) =>
-        -Math.PI / 2 +
-        ((scrollDistance - index * cardSpacing) / cardSpacing) *
-          ((Math.PI * 19) / 90);
-      const sorted = [...cardViews].sort((a, b) => {
-        return Math.cos(cardAngle(a.index)) - Math.cos(cardAngle(b.index));
+  const mobileQuery = window.matchMedia("(max-width: 700px)");
+  let webglStarted = false;
+  const startWebGL = () => {
+    if (webglStarted) return;
+    webglStarted = true;
+    try {
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance",
       });
-      sorted.forEach((view) => {
-        const theta = cardAngle(view.index);
-        const facing = Math.cos(theta);
-        const laneDistance = scrollDistance - view.index * cardSpacing;
-        const cardX = startX + laneDistance;
-        view.group.visible =
-          cardX > -sceneViewWidth / 2 - sceneCardWidth &&
-          cardX < sceneViewWidth / 2 + sceneCardWidth;
-        if (!view.group.visible) return;
-        view.group.position.set(
-          cardX,
-          Math.sin(theta) * sceneViewHeight * 0.34,
-          Math.cos(theta) * pathDepth,
-        );
-        view.group.rotation.x = theta;
-        view.group.rotation.y = 0;
-        view.group.rotation.z = Math.cos(theta) * 0.14;
-        view.material.opacity = THREE.MathUtils.smoothstep(facing, -0.35, 0.55);
-        view.material.depthWrite = view.material.opacity > 0.98;
-        view.shadowMaterial.opacity = view.material.opacity * 0.18;
-        const angleDistance = Math.abs(
-          Math.atan2(Math.sin(theta), Math.cos(theta)),
-        );
-        const blur =
-          Math.pow(Math.min(angleDistance / (Math.PI / 2), 1), 1.5) * 7;
-        if (Math.abs(blur - view.blur) > 0.35) paintCard(view, blur);
-      });
-      if (yearTitle?.classList.contains("is-scene-title")) {
-        finalDigits.forEach((digit, index) => {
-          const exit = THREE.MathUtils.clamp(
-            (scrollProgress - 0.91 - index * 0.008) / 0.08,
-            0,
-            1,
-          );
-          digit.style.transform = `translate3d(0, ${-exit * 125}%, 0)`;
-          digit.style.opacity = `${1 - exit}`;
-        });
-      }
-      renderer.render(scene, camera);
-    };
+      renderer.setClearColor(0x000000, 0);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
 
-    const queueRender = () => {
-      if (!frame) frame = requestAnimationFrame(renderScene);
-    };
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+      const cards = new THREE.Group();
+      scene.add(cards);
 
-    const rebuildScene = async () => {
-      const bounds = canvas.getBoundingClientRect();
-      const width = Math.max(bounds.width, 1);
-      const height = Math.max(bounds.height, 1);
-      const aspect = width / height;
-      renderer.setSize(width, height, false);
-      camera.aspect = aspect;
-      camera.updateProjectionMatrix();
+      const rootStyles = getComputedStyle(document.documentElement);
+      const colors = {
+        surface:
+          rootStyles.getPropertyValue("--color-surface").trim() || "#fff",
+        text:
+          rootStyles.getPropertyValue("--color-text-primary").trim() ||
+          "#191c19",
+        muted:
+          rootStyles.getPropertyValue("--color-text-muted").trim() || "#686e68",
+        accent:
+          rootStyles.getPropertyValue("--color-accent").trim() || "#315fea",
+        border:
+          rootStyles.getPropertyValue("--color-border-soft").trim() ||
+          "#dfe1dc",
+        green: getComputedStyle(section).getPropertyValue("--yir-green").trim(),
+        red: getComputedStyle(section).getPropertyValue("--yir-red").trim(),
+        purple: getComputedStyle(section)
+          .getPropertyValue("--yir-purple")
+          .trim(),
+      };
+      const shadowCanvas = document.createElement("canvas");
+      shadowCanvas.width = 2800;
+      shadowCanvas.height = 1904;
+      const shadowContext = shadowCanvas.getContext("2d");
+      if (!shadowContext)
+        throw new Error("Unable to create card shadow texture");
+      shadowContext.save();
+      shadowContext.shadowColor = "rgba(25, 28, 25, 0.3)";
+      shadowContext.shadowBlur = 42;
+      shadowContext.shadowOffsetY = 22;
+      shadowContext.fillStyle = "#fff";
+      shadowContext.scale(2, 2);
+      shadowContext.beginPath();
+      shadowContext.roundRect(110, 84, 1180, 784, 36);
+      shadowContext.fill();
+      shadowContext.restore();
+      shadowContext.globalCompositeOperation = "destination-out";
+      shadowContext.beginPath();
+      shadowContext.roundRect(110, 84, 1180, 784, 36);
+      shadowContext.fill();
+      const shadowTexture = new THREE.CanvasTexture(shadowCanvas);
+      shadowTexture.colorSpace = THREE.SRGBColorSpace;
+      shadowTexture.minFilter = THREE.LinearFilter;
+      shadowTexture.magFilter = THREE.LinearFilter;
+      shadowTexture.generateMipmaps = false;
 
-      cardViews.forEach(
-        ({ group, mesh, texture, material, shadowMaterial }) => {
-          cards.remove(group);
-          mesh.geometry.dispose();
-          texture.dispose();
-          material.dispose();
-          shadowMaterial.dispose();
-        },
-      );
-      cardViews = [];
+      type CardView = {
+        group: THREE.Group;
+        mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+        material: THREE.MeshBasicMaterial;
+        shadowMesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+        shadowMaterial: THREE.MeshBasicMaterial;
+        texture: THREE.CanvasTexture;
+        canvas: HTMLCanvasElement;
+        context: CanvasRenderingContext2D;
+        index: number;
+        blur: number;
+      };
+      let cardViews: CardView[] = [];
+      let scrollProgress = 0;
+      let nativeScrollProgress = 0;
+      let initialRevealProgress = 0;
+      let frame = 0;
+      let ready = false;
+      let sceneViewHeight = 1;
+      let sceneViewWidth = 1;
+      let sceneCardWidth = 1;
 
-      const cameraDepth = 6.2;
-      const viewHeight =
-        2 * cameraDepth * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-      const viewWidth = viewHeight * aspect;
-      sceneViewHeight = viewHeight;
-      sceneViewWidth = viewWidth;
-      const cardWidth = Math.min(
-        viewWidth * (aspect < 0.8 ? 0.78 : 0.36),
-        viewHeight * 0.7,
-      );
-      const cardHeight = cardWidth * (952 / 1400);
-      sceneCardWidth = cardWidth;
-      const halfArc = (Math.PI / 8 - 0.025) * 0.74;
-      const ringRadius = cardWidth / (2 * Math.sin(halfArc));
-      camera.position.set(0, 0, cameraDepth);
-      camera.lookAt(0, 0, 0);
+      const paintCard = (view: CardView, blur: number) => {
+        const { canvas: cardCanvas, context: ctx, index } = view;
+        const entry = entries[index];
+        ctx.clearRect(0, 0, cardCanvas.width, cardCanvas.height);
+        ctx.beginPath();
+        ctx.roundRect(2, 2, cardCanvas.width - 4, cardCanvas.height - 4, 72);
+        ctx.fillStyle = colors.surface;
+        ctx.fill();
+        ctx.save();
+        ctx.clip();
+        ctx.scale(2, 2);
+        ctx.filter = blur > 0.05 ? `blur(${blur}px)` : "none";
 
-      for (const [index] of entries.entries()) {
-        const textureCanvas = document.createElement("canvas");
-        textureCanvas.width = 1400;
-        textureCanvas.height = 952;
-        const context = textureCanvas.getContext("2d");
-        if (!context) return;
-        const texture = new THREE.CanvasTexture(textureCanvas);
-        texture.colorSpace = THREE.SRGBColorSpace;
-        texture.minFilter = THREE.LinearFilter;
-        texture.magFilter = THREE.LinearFilter;
-        texture.generateMipmaps = false;
-        const material = new THREE.MeshBasicMaterial({
-          map: texture,
-          transparent: true,
-          alphaTest: 0.02,
-          side: THREE.DoubleSide,
-          depthWrite: true,
-          toneMapped: false,
-        });
-        const geometry = createCardGeometry(
-          cardWidth,
-          cardHeight,
-          ringRadius,
-          halfArc,
-        );
-        const mesh = new THREE.Mesh(geometry, material);
-        mesh.renderOrder = 1;
-        const shadowMaterial = new THREE.MeshBasicMaterial({
-          map: shadowTexture,
-          transparent: true,
-          depthWrite: false,
-          side: THREE.DoubleSide,
-          toneMapped: false,
-          color: 0x242824,
-          opacity: 0.18,
-        });
-        const shadowMesh = new THREE.Mesh(geometry, shadowMaterial);
-        shadowMesh.position.set(0, -0.045, -0.035);
-        shadowMesh.scale.set(1.075, 1.075, 1);
-        shadowMesh.renderOrder = 0;
-        const group = new THREE.Group();
-        group.add(shadowMesh, mesh);
-        cards.add(group);
-        const view: CardView = {
-          group,
-          mesh,
-          material,
-          shadowMesh,
-          shadowMaterial,
-          texture,
-          canvas: textureCanvas,
-          context,
-          index,
-          blur: -1,
+        const drawIcon = (
+          pathData: string,
+          color: string,
+          x: number,
+          y: number,
+          size: number,
+        ) => {
+          if (!pathData) return;
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.scale(size / 24, size / 24);
+          ctx.fillStyle = color;
+          ctx.fill(new Path2D(pathData));
+          ctx.restore();
         };
-        cardViews.push(view);
-        paintCard(view, 0);
-        setLoadingProgress(25 + ((index + 1) / entries.length) * 65);
-        await nextFrame();
-        await new Promise<void>((resolve) => window.setTimeout(resolve, 160));
-      }
-      queueRender();
-    };
 
-    const updateScroll = () => {
-      const range = section.getBoundingClientRect().height - window.innerHeight;
-      nativeScrollProgress =
-        range > 0
-          ? Math.max(
+        ctx.fillStyle = colors.muted;
+        ctx.font = "32px 'Fragment Mono', monospace";
+        ctx.fillText(entry.category, 88, 110, 1120);
+        drawIcon(entry.iconPath, colors.purple, 1236, 70, 52);
+
+        ctx.fillStyle = colors.text;
+        ctx.font = "600 210px 'Uncut Sans', sans-serif";
+        const valueX = entry.prefix ? 180 : 88;
+        if (entry.prefix) {
+          drawIcon(
+            "M11 11V5h2v6h6v2h-6v6h-2v-6H5v-2z",
+            colors.green,
+            88,
+            377,
+            70,
+          );
+        }
+        ctx.fillText(entry.value, valueX, 490, 1218 - valueX + 88);
+        ctx.fillStyle = colors.muted;
+        ctx.font = "500 62px 'Uncut Sans', sans-serif";
+        ctx.fillText(entry.label, 88, 585, 1218);
+
+        ctx.strokeStyle = colors.border;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(88, 700);
+        ctx.lineTo(1312, 700);
+        ctx.stroke();
+
+        entry.details.forEach((detail, detailIndex) => {
+          const x = detailIndex === 0 ? 88 : 720;
+          let textX = x;
+          if (detail.icon === "add" || detail.icon === "subtract") {
+            const path =
+              detail.icon === "add"
+                ? "M11 11V5h2v6h6v2h-6v6h-2v-6H5v-2z"
+                : "M5 11h14v2H5z";
+            drawIcon(
+              path,
+              detail.icon === "add" ? colors.green : colors.red,
+              x,
+              776,
+              48,
+            );
+            textX += 58;
+          }
+          ctx.textAlign = "left";
+          ctx.fillStyle = colors.text;
+          ctx.font = "600 48px 'Uncut Sans', sans-serif";
+          const numberWidth = Math.min(
+            ctx.measureText(detail.value).width,
+            260,
+          );
+          ctx.fillText(detail.value, textX, 820, 300);
+          ctx.fillStyle = colors.muted;
+          ctx.font = "34px 'Fragment Mono', monospace";
+          ctx.fillText(
+            detail.label,
+            textX + numberWidth + 14,
+            820,
+            Math.max(0, 580 - numberWidth),
+          );
+        });
+        ctx.restore();
+        ctx.beginPath();
+        ctx.roundRect(2, 2, cardCanvas.width - 4, cardCanvas.height - 4, 72);
+        ctx.strokeStyle = colors.border;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        view.texture.needsUpdate = true;
+        view.blur = blur;
+      };
+
+      const createCardGeometry = (
+        width: number,
+        height: number,
+        radius: number,
+        halfArc: number,
+      ) => {
+        const columns = 48;
+        const rows = 10;
+        const positions: number[] = [];
+        const uvs: number[] = [];
+        const indices: number[] = [];
+        for (let row = 0; row <= rows; row += 1) {
+          const v = row / rows;
+          const y = (0.5 - v) * height;
+          for (let column = 0; column <= columns; column += 1) {
+            const u = column / columns;
+            const localAngle = (u - 0.5) * 2 * halfArc;
+            positions.push(
+              radius * Math.sin(localAngle),
+              y,
+              radius * (Math.cos(localAngle) - 1),
+            );
+            uvs.push(u, 1 - v);
+          }
+        }
+        for (let row = 0; row < rows; row += 1) {
+          for (let column = 0; column < columns; column += 1) {
+            const a = row * (columns + 1) + column;
+            const b = a + 1;
+            const c = a + columns + 1;
+            const d = c + 1;
+            indices.push(a, c, b, b, c, d);
+          }
+        }
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute(
+          "position",
+          new THREE.Float32BufferAttribute(positions, 3),
+        );
+        geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+        geometry.setIndex(indices);
+        geometry.computeVertexNormals();
+        return geometry;
+      };
+
+      const renderScene = () => {
+        frame = 0;
+        const cardSpacing = sceneCardWidth * 1.2;
+        const pathTravel =
+          sceneViewWidth +
+          sceneCardWidth * 2 +
+          (cardViews.length - 1) * cardSpacing;
+        const scrollDistance = scrollProgress * pathTravel;
+        const startX = -sceneViewWidth / 2 - sceneCardWidth;
+        const pathDepth = sceneCardWidth * 0.35;
+        const cardAngle = (index: number) =>
+          -Math.PI / 2 +
+          ((scrollDistance - index * cardSpacing) / cardSpacing) *
+            ((Math.PI * 19) / 90);
+        const sorted = [...cardViews].sort((a, b) => {
+          return Math.cos(cardAngle(a.index)) - Math.cos(cardAngle(b.index));
+        });
+        sorted.forEach((view) => {
+          const theta = cardAngle(view.index);
+          const facing = Math.cos(theta);
+          const laneDistance = scrollDistance - view.index * cardSpacing;
+          const cardX = startX + laneDistance;
+          view.group.visible =
+            cardX > -sceneViewWidth / 2 - sceneCardWidth &&
+            cardX < sceneViewWidth / 2 + sceneCardWidth;
+          if (!view.group.visible) return;
+          view.group.position.set(
+            cardX,
+            Math.sin(theta) * sceneViewHeight * 0.34 - sceneViewHeight * 0.012,
+            Math.cos(theta) * pathDepth,
+          );
+          view.group.rotation.x = theta;
+          view.group.rotation.y = 0;
+          view.group.rotation.z = Math.cos(theta) * 0.14;
+          view.material.opacity = THREE.MathUtils.smoothstep(
+            facing,
+            -0.35,
+            0.55,
+          );
+          view.material.depthWrite = view.material.opacity > 0.98;
+          view.shadowMaterial.opacity = view.material.opacity * 0.18;
+          const angleDistance = Math.abs(
+            Math.atan2(Math.sin(theta), Math.cos(theta)),
+          );
+          const blur =
+            Math.pow(Math.min(angleDistance / (Math.PI / 2), 1), 1.5) * 2;
+          if (Math.abs(blur - view.blur) > 0.35) paintCard(view, blur);
+        });
+        if (yearTitle?.classList.contains("is-scene-title")) {
+          finalDigits.forEach((digit, index) => {
+            const exit = THREE.MathUtils.clamp(
+              (scrollProgress - 0.91 - index * 0.008) / 0.08,
               0,
-              Math.min(1, -section.getBoundingClientRect().top / range),
-            )
-          : 0;
-      scrollProgress =
-        initialRevealProgress +
-        nativeScrollProgress * (1 - initialRevealProgress);
-      queueRender();
-    };
-
-    const revealInitialFlow = () =>
-      new Promise<void>((resolve) => {
-        const duration = 1400;
-        const target = 0.18;
-        const startedAt = performance.now();
-        const step = (now: number) => {
-          const progress = Math.min(1, (now - startedAt) / duration);
-          initialRevealProgress =
-            THREE.MathUtils.smoothstep(progress, 0, 1) * target;
-          updateScroll();
-          if (progress < 1) requestAnimationFrame(step);
-          else resolve();
-        };
-        requestAnimationFrame(step);
-      });
-
-    document.fonts.ready.then(async () => {
-      await new Promise<void>((resolve) => window.setTimeout(resolve, 850));
-      yearTitle?.classList.add("is-intro-complete");
-      setLoadingProgress(20);
-      ready = true;
-      void rebuildScene().then(async () => {
-        updateScroll();
-        await nextFrame();
-        await dismissLoadingScreen();
-        if (
-          nativeScrollProgress < 0.005 &&
-          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ) {
-          await revealInitialFlow();
+              1,
+            );
+            digit.style.transform = `translate3d(0, ${-exit * 125}%, 0)`;
+            digit.style.opacity = `${1 - exit}`;
+          });
         }
+        renderer.render(scene, camera);
+      };
+
+      const queueRender = () => {
+        if (!frame) frame = requestAnimationFrame(renderScene);
+      };
+
+      const rebuildScene = async (showProgress = false) => {
+        const bounds = canvas.getBoundingClientRect();
+        const width = Math.max(bounds.width, 1);
+        const height = Math.max(bounds.height, 1);
+        const aspect = width / height;
+        renderer.setSize(width, height, false);
+        camera.aspect = aspect;
+        camera.updateProjectionMatrix();
+
+        cardViews.forEach(
+          ({ group, mesh, texture, material, shadowMaterial }) => {
+            cards.remove(group);
+            mesh.geometry.dispose();
+            texture.dispose();
+            material.dispose();
+            shadowMaterial.dispose();
+          },
+        );
+        cardViews = [];
+
+        const cameraDepth = 6.2;
+        const viewHeight =
+          2 * cameraDepth * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+        const viewWidth = viewHeight * aspect;
+        sceneViewHeight = viewHeight;
+        sceneViewWidth = viewWidth;
+        const cardWidth = Math.min(
+          viewWidth * (aspect < 0.8 ? 0.7 : 0.3),
+          viewHeight * 0.56,
+        );
+        const cardHeight = cardWidth * (952 / 1400);
+        sceneCardWidth = cardWidth;
+        const halfArc = (Math.PI / 8 - 0.025) * 0.74;
+        const ringRadius = cardWidth / (2 * Math.sin(halfArc));
+        camera.position.set(0, 0, cameraDepth);
+        camera.lookAt(0, 0, 0);
+
+        for (const [index] of entries.entries()) {
+          const textureCanvas = document.createElement("canvas");
+          textureCanvas.width = 2800;
+          textureCanvas.height = 1904;
+          const context = textureCanvas.getContext("2d");
+          if (!context) return;
+          const texture = new THREE.CanvasTexture(textureCanvas);
+          texture.colorSpace = THREE.SRGBColorSpace;
+          texture.minFilter = THREE.LinearFilter;
+          texture.magFilter = THREE.LinearFilter;
+          texture.generateMipmaps = false;
+          const material = new THREE.MeshBasicMaterial({
+            map: texture,
+            transparent: true,
+            alphaTest: 0.02,
+            side: THREE.DoubleSide,
+            depthWrite: true,
+            toneMapped: false,
+          });
+          const geometry = createCardGeometry(
+            cardWidth,
+            cardHeight,
+            ringRadius,
+            halfArc,
+          );
+          const mesh = new THREE.Mesh(geometry, material);
+          mesh.renderOrder = 1;
+          const shadowMaterial = new THREE.MeshBasicMaterial({
+            map: shadowTexture,
+            transparent: true,
+            depthWrite: false,
+            side: THREE.DoubleSide,
+            toneMapped: false,
+            color: 0x242824,
+            opacity: 0.18,
+          });
+          const shadowMesh = new THREE.Mesh(geometry, shadowMaterial);
+          shadowMesh.position.set(0, -0.045, -0.035);
+          shadowMesh.scale.set(1.075, 1.075, 1);
+          shadowMesh.renderOrder = 0;
+          const group = new THREE.Group();
+          group.add(shadowMesh, mesh);
+          cards.add(group);
+          const view: CardView = {
+            group,
+            mesh,
+            material,
+            shadowMesh,
+            shadowMaterial,
+            texture,
+            canvas: textureCanvas,
+            context,
+            index,
+            blur: -1,
+          };
+          cardViews.push(view);
+          paintCard(view, 0);
+          if (showProgress) {
+            setLoadingProgress(25 + ((index + 1) / entries.length) * 65);
+            await nextFrame();
+            await new Promise<void>((resolve) =>
+              window.setTimeout(resolve, 160),
+            );
+          }
+        }
+        queueRender();
+      };
+
+      let resizeTimer = 0;
+      let rebuilding = false;
+      let rebuildQueued = false;
+      const runRebuild = async (showProgress = false) => {
+        if (rebuilding) {
+          rebuildQueued = true;
+          return;
+        }
+        rebuilding = true;
+        try {
+          do {
+            rebuildQueued = false;
+            await rebuildScene(showProgress);
+            showProgress = false;
+          } while (rebuildQueued);
+        } finally {
+          rebuilding = false;
+        }
+      };
+
+      const updateScroll = () => {
+        if (mobileQuery.matches) return;
+        const range =
+          section.getBoundingClientRect().height - window.innerHeight;
+        nativeScrollProgress =
+          range > 0
+            ? Math.max(
+                0,
+                Math.min(1, -section.getBoundingClientRect().top / range),
+              )
+            : 0;
+        scrollProgress =
+          initialRevealProgress +
+          nativeScrollProgress * (1 - initialRevealProgress);
+        queueRender();
+      };
+
+      const revealInitialFlow = () =>
+        new Promise<void>((resolve) => {
+          const duration = 1400;
+          const target = 0.18;
+          const startedAt = performance.now();
+          const step = (now: number) => {
+            const progress = Math.min(1, (now - startedAt) / duration);
+            initialRevealProgress =
+              THREE.MathUtils.smoothstep(progress, 0, 1) * target;
+            updateScroll();
+            if (progress < 1) requestAnimationFrame(step);
+            else resolve();
+          };
+          requestAnimationFrame(step);
+        });
+
+      document.fonts.ready.then(async () => {
+        await new Promise<void>((resolve) => window.setTimeout(resolve, 850));
+        yearTitle?.classList.add("is-intro-complete");
+        setLoadingProgress(20);
+        ready = true;
+        void runRebuild(true).then(async () => {
+          updateScroll();
+          await nextFrame();
+          await dismissLoadingScreen();
+          if (
+            nativeScrollProgress < 0.005 &&
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ) {
+            await revealInitialFlow();
+          }
+        });
       });
-    });
-    window.addEventListener(
-      "resize",
-      () => {
-        if (ready) void rebuildScene();
-      },
-      { passive: true },
-    );
-    window.addEventListener("scroll", updateScroll, { passive: true });
-  } catch (error) {
-    console.error("Unable to start the year in review WebGL scene", error);
-    if (fallback) fallback.hidden = false;
-    dismissLoadingScreen();
-  }
+      window.addEventListener(
+        "resize",
+        () => {
+          if (!ready || mobileQuery.matches) return;
+          window.clearTimeout(resizeTimer);
+          resizeTimer = window.setTimeout(() => void runRebuild(), 120);
+        },
+        { passive: true },
+      );
+      window.addEventListener("scroll", updateScroll, { passive: true });
+    } catch (error) {
+      console.error("Unable to start the year in review WebGL scene", error);
+      if (fallback) fallback.hidden = false;
+      dismissLoadingScreen();
+    }
+  };
+  const syncViewportMode = () => {
+    if (mobileQuery.matches) {
+      loadingScreen?.remove();
+      yearTitle?.setAttribute("aria-label", "2026");
+      yearTitle?.setAttribute("role", "img");
+    } else if (webglStarted) {
+      window.dispatchEvent(new Event("resize"));
+    } else {
+      startWebGL();
+    }
+  };
+  mobileQuery.addEventListener("change", syncViewportMode);
+  syncViewportMode();
 </script>
 
 <style>
-  .loading-screen {
-    position: fixed;
-    z-index: 20;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    background: transparent;
-    opacity: 1;
-    pointer-events: none;
-  }
   .loading-screen.is-leaving {
     opacity: 0;
     pointer-events: none;
     transition: opacity 420ms ease;
-  }
-  .loading-title {
-    position: absolute;
-    z-index: 1;
-    top: 50%;
-    left: 50%;
-    display: block;
-    width: 100vw;
-    height: 1em;
-    transform: translate(-50%, -50%);
-    color: var(--color-text-primary);
-    font: 600 clamp(8rem, 30vw, 40rem)/0.8 var(--font-sans);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.015em;
-    white-space: nowrap;
   }
   .loading-title.is-scene-title {
     pointer-events: none;
@@ -770,94 +1005,6 @@ const entries = [
     to {
       opacity: 1;
       transform: translate3d(0, 0, 0);
-    }
-  }
-  .year-page {
-    min-height: 100svh;
-    overflow: clip;
-    color: var(--color-text-primary);
-    background: var(--color-surface-subtle);
-  }
-  .page-head {
-    position: fixed;
-    z-index: 2;
-    top: 28px;
-    right: clamp(1.25rem, 4.2vw, 4.5rem);
-    left: clamp(1.25rem, 4.2vw, 4.5rem);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .page-head-title {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    color: var(--color-text-muted);
-    font: 400 0.75rem/1 var(--font-mono);
-    letter-spacing: 0.08em;
-    white-space: nowrap;
-  }
-  .page-head-year {
-    display: grid;
-    grid-template: repeat(2, 1fr) / repeat(2, 1fr);
-    width: 1.5rem;
-    aspect-ratio: 1;
-    margin-left: auto;
-    font: 500 0.6875rem/1 var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    text-align: center;
-  }
-  .page-head-year span {
-    display: grid;
-    place-items: center;
-  }
-  .orbit-section {
-    height: 310svh;
-    position: relative;
-    background: var(--color-surface-subtle);
-  }
-  .orbit-sticky {
-    height: 100svh;
-    min-height: 620px;
-    position: sticky;
-    top: 0;
-    overflow: hidden;
-    isolation: isolate;
-  }
-  .orbit-canvas {
-    position: absolute;
-    z-index: 2;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    background: transparent;
-  }
-  .webgl-fallback {
-    position: absolute;
-    left: 1.25rem;
-    bottom: 110px;
-    font-size: 12px;
-  }
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-  @media (max-width: 700px) {
-    .loading-title {
-      font-size: clamp(7rem, 30vw, 40rem);
-    }
-    .orbit-section {
-      height: 260svh;
-    }
-    .orbit-sticky {
-      min-height: 540px;
     }
   }
 </style>
