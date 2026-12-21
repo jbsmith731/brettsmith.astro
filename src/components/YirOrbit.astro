@@ -126,7 +126,6 @@ const iconPaths = {
   ></div>
   <section
     class="orbit-section relative h-[310svh] bg-surface-subtle max-[700px]:h-auto"
-    style="--yir-green: #2e7d4f; --yir-red: #b54850; --yir-purple: #8250df"
     aria-label="2026 year in review"
   >
     <div class="orbit-sticky sticky top-0 isolate h-svh min-h-155 overflow-hidden max-[700px]:relative max-[700px]:h-auto max-[700px]:min-h-0 max-[700px]:overflow-visible">
@@ -258,25 +257,18 @@ const iconPaths = {
                 <p class="font-mono text-[0.625rem] tracking-[0.14em] text-text-muted">
                   {stat.category}
                 </p>
-                {stat.icon === "merge" ? (
-                  <svg
-                    data-main-icon
-                    class="h-5 w-5 shrink-0 fill-current text-(--yir-purple)"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path d={iconPaths.merge} />
-                  </svg>
-                ) : (
-                  <svg
-                    data-main-icon
-                    class="h-5 w-5 shrink-0 fill-current text-(--yir-purple)"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path d={iconPaths.pullRequest} />
-                  </svg>
-                )}
+                <svg
+                  data-main-icon
+                  class="h-5 w-5 shrink-0 fill-current text-(--yir-purple)"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d={
+                      iconPaths[stat.icon === "merge" ? "merge" : "pullRequest"]
+                    }
+                  />
+                </svg>
               </header>
               <div class="my-auto flex flex-col justify-center py-3">
                 <p class="flex items-center text-[clamp(3rem,14vw,5rem)] font-medium leading-none tracking-[-0.065em] tabular-nums">
@@ -1006,6 +998,12 @@ const iconPaths = {
 </script>
 
 <style>
+  .orbit-section {
+    --yir-green: #2e7d4f;
+    --yir-red: #b54850;
+    --yir-purple: #8250df;
+  }
+
   .loading-screen.is-leaving {
     opacity: 0;
     pointer-events: none;

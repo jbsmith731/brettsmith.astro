@@ -2,6 +2,12 @@
 import YearInReviewLayout from "../../layouts/YearInReviewLayout.astro";
 import YirOrbit from "../../components/YirOrbit.astro";
 import { createMetaTitle } from "../../helpers/seo.helpers";
+import { cn } from "../../helpers/cn";
+
+const storyBlockClass = cn(
+  "story-block mx-auto grid w-full max-w-[68ch]",
+  "gap-4 sm:gap-6",
+);
 ---
 
 <YearInReviewLayout
@@ -10,8 +16,8 @@ import { createMetaTitle } from "../../helpers/seo.helpers";
 >
   <YirOrbit />
 
-  <article class="year-story relative z-3 mx-auto mt-12 grid w-full max-w-4xl gap-6 px-5 py-0 text-base leading-normal text-text-primary sm:px-8 sm:text-[20px] md:gap-10">
-    <header class="story-block mx-auto grid w-full max-w-[68ch] gap-4 sm:gap-6">
+  <article class="year-story relative z-3 mx-auto mt-12 min-[701px]:-mt-48 grid w-full max-w-4xl gap-6 px-5 py-0 text-base leading-normal text-text-primary sm:px-8 sm:text-[20px] md:gap-10">
+    <header class={storyBlockClass}>
       <h1 class="story-title text-3xl font-medium leading-[1.02] tracking-tighter sm:text-7xl">
         The shape of a year
       </h1>
@@ -22,7 +28,7 @@ import { createMetaTitle } from "../../helpers/seo.helpers";
       </p>
     </header>
 
-    <section class="story-block mx-auto grid w-full max-w-[68ch] gap-4 sm:gap-6">
+    <section class={storyBlockClass}>
       <h2 class="text-xl font-medium leading-tight tracking-[-0.035em] sm:text-4xl">
         Making things, making progress
       </h2>
@@ -40,7 +46,7 @@ import { createMetaTitle } from "../../helpers/seo.helpers";
       </p>
     </section>
 
-    <section class="story-block mx-auto grid w-full max-w-[68ch] gap-4 sm:gap-6">
+    <section class={storyBlockClass}>
       <h2 class="text-xl font-medium leading-tight tracking-[-0.035em] sm:text-4xl">
         Room for everything else
       </h2>
@@ -57,7 +63,7 @@ import { createMetaTitle } from "../../helpers/seo.helpers";
       </p>
     </section>
 
-    <section class="story-block mx-auto grid w-full max-w-[68ch] gap-4 sm:gap-6">
+    <section class={storyBlockClass}>
       <h2 class="text-xl font-medium leading-tight tracking-[-0.035em] sm:text-4xl">
         Taking the good parts forward
       </h2>
@@ -75,7 +81,10 @@ import { createMetaTitle } from "../../helpers/seo.helpers";
   </article>
 
   <div
-    class="story-block mx-auto mt-32 mb-24 w-full overflow-hidden text-center"
+    class={cn(
+      "story-block mx-auto mt-32 mb-24 w-full",
+      "overflow-hidden text-center",
+    )}
     aria-label="2027"
   >
     <div class="story-year whitespace-nowrap font-sans text-[clamp(8rem,30vw,40rem)] font-semibold leading-[0.8] tracking-[0.015em] text-text-primary tabular-nums">
