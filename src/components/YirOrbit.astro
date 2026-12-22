@@ -119,87 +119,141 @@ const iconPaths = {
 };
 ---
 
-<main class="min-h-svh overflow-clip bg-surface-subtle text-text-primary">
+<main
+  class={cn("min-h-svh overflow-clip", "bg-surface-subtle text-text-primary")}
+>
   <div
-    class="loading-screen pointer-events-none fixed inset-0 z-20 grid place-items-center overflow-hidden bg-transparent opacity-100"
+    class={cn(
+      "loading-screen pointer-events-none fixed inset-0 z-20",
+      "grid place-items-center overflow-hidden bg-transparent opacity-100",
+    )}
     data-loading-screen
-  ></div>
+  >
+    <div
+      class={cn(
+        "flex w-[min(16rem,calc(100vw-3rem))] items-center",
+        "gap-[clamp(0.5rem,1.25vw,0.9rem)] font-mono",
+        "text-[clamp(0.7rem,1.1vw,0.8rem)] font-medium leading-none",
+        "tabular-nums text-text-muted",
+      )}
+      aria-label="Loading 2026 to 2027"
+    >
+      <span data-loader-current>2026</span>
+      <span
+        class="relative h-0.5 flex-1 overflow-hidden bg-text-muted/35"
+        aria-hidden="true"
+      >
+        <span
+          class="absolute inset-0 origin-left bg-accent"
+          data-loader-fill
+        ></span>
+      </span>
+      <span data-loader-next>2027</span>
+    </div>
+  </div>
   <section
-    class="orbit-section relative h-[420svh] bg-surface-subtle max-[700px]:h-auto"
+    class={cn(
+      "orbit-section relative h-[420svh] bg-surface-subtle",
+      "max-[700px]:h-auto",
+    )}
     aria-label="2026 year in review"
   >
-    <div class="orbit-sticky sticky top-0 isolate h-svh min-h-155 overflow-hidden max-[700px]:relative max-[700px]:h-auto max-[700px]:min-h-0 max-[700px]:overflow-visible">
+    <div
+      class={cn(
+        "orbit-sticky sticky top-0 isolate h-svh min-h-155 overflow-hidden",
+        "max-[700px]:relative max-[700px]:h-auto max-[700px]:min-h-0",
+        "max-[700px]:overflow-visible",
+      )}
+    >
       <div
-        class="loading-title absolute top-1/2 left-1/2 z-1 block h-[1em] w-screen -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-center font-sans text-[clamp(8rem,30vw,40rem)] font-semibold leading-[0.8] tracking-[0.015em] text-text-primary tabular-nums max-[700px]:hidden"
+        class={cn(
+          "loading-title absolute top-1/2 left-1/2 z-1 block h-[1em] w-screen",
+          "-translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-center",
+          "font-sans text-[clamp(8rem,30vw,40rem)] font-semibold leading-[0.8]",
+          "tracking-[0.015em] text-text-primary tabular-nums opacity-0",
+          "max-[700px]:hidden",
+        )}
         data-year-title
       >
         <div
-          class="year-word"
-          data-counter-word
-          role="status"
-          aria-label="Loading year in review"
-        >
-          <span class="year-digit">
-            <span
-              class="counter-character"
-              data-digit
-              style="--digit-delay: 0ms"
-            >
-              0
-            </span>
-          </span>
-          <span class="year-digit">
-            <span
-              class="counter-character"
-              data-digit
-              style="--digit-delay: 70ms"
-            >
-              0
-            </span>
-          </span>
-          <span class="year-digit">
-            <span
-              class="counter-character"
-              data-digit
-              style="--digit-delay: 140ms"
-            >
-              0
-            </span>
-          </span>
-          <span class="year-digit">
-            <span
-              class="counter-character"
-              data-digit
-              style="--digit-delay: 210ms"
-            >
-              0
-            </span>
-          </span>
-        </div>
-        <div
-          class="year-word year-word-final"
+          class="absolute inset-0 flex items-center justify-center"
           data-final-word
           aria-hidden="true"
         >
-          <span class="year-digit">
-            <span data-year-character>2</span>
+          <span
+            class={cn(
+              "relative block h-[1em] w-[0.68em] flex-[0_0_0.68em]",
+              "overflow-hidden",
+            )}
+          >
+            <span
+              class={cn(
+                "absolute inset-0 block leading-[0.8em] opacity-0",
+                "[transform:translate3d(0,125%,0)]",
+              )}
+              data-year-character
+            >
+              2
+            </span>
           </span>
-          <span class="year-digit">
-            <span data-year-character>0</span>
+          <span
+            class={cn(
+              "relative block h-[1em] w-[0.68em] flex-[0_0_0.68em]",
+              "overflow-hidden",
+            )}
+          >
+            <span
+              class={cn(
+                "absolute inset-0 block leading-[0.8em] opacity-0",
+                "[transform:translate3d(0,125%,0)]",
+              )}
+              data-year-character
+            >
+              0
+            </span>
           </span>
-          <span class="year-digit">
-            <span data-year-character>2</span>
+          <span
+            class={cn(
+              "relative block h-[1em] w-[0.68em] flex-[0_0_0.68em]",
+              "overflow-hidden",
+            )}
+          >
+            <span
+              class={cn(
+                "absolute inset-0 block leading-[0.8em] opacity-0",
+                "[transform:translate3d(0,125%,0)]",
+              )}
+              data-year-character
+            >
+              2
+            </span>
           </span>
-          <span class="year-digit">
-            <span data-year-character>6</span>
+          <span
+            class={cn(
+              "relative block h-[1em] w-[0.68em] flex-[0_0_0.68em]",
+              "overflow-hidden",
+            )}
+          >
+            <span
+              class={cn(
+                "absolute inset-0 block leading-[0.8em] opacity-0",
+                "[transform:translate3d(0,125%,0)]",
+              )}
+              data-year-character
+            >
+              6
+            </span>
           </span>
         </div>
       </div>
       <canvas
-        class="orbit-canvas absolute inset-0 z-2 h-full w-full bg-transparent max-[700px]:hidden"
+        class={cn(
+          "orbit-canvas absolute inset-0 z-2 h-full w-full",
+          "bg-transparent max-[700px]:hidden",
+        )}
         aria-hidden="true"
       ></canvas>
-      <div class="mobile-cards hidden max-[700px]:grid">
+      <div class={cn("mobile-cards hidden", "max-[700px]:grid")}>
         <div class="grid gap-4 px-5 pt-24 pb-16">
           <h1
             class={cn(
@@ -231,15 +285,17 @@ const iconPaths = {
               aria-hidden="true"
             ></span>
             <p class={cn(text({ size: "sm" }), "leading-snug")}>
-              <span class="font-medium">For the full experience</span>{" "}
-              <!-- <span class="text-text-muted"> -->
-              visit this page on desktop.
-              <!-- </span> -->
+              <span class="font-medium">For the full experience</span> visit
+              this page on desktop.
             </p>
           </aside>
           {stats.map((stat) => (
             <article
-              class="mobile-card flex aspect-1400/952 flex-col rounded-2xl border border-border-soft bg-surface p-5 text-text-primary shadow-sm"
+              class={cn(
+                "mobile-card flex aspect-1400/952 flex-col rounded-2xl",
+                "border border-border-soft bg-surface p-5",
+                "text-text-primary shadow-sm",
+              )}
               data-mobile-card
               data-stat-card
               data-number={stat.number}
@@ -267,7 +323,12 @@ const iconPaths = {
                 </svg>
               </header>
               <div class="my-auto flex flex-col justify-center py-3">
-                <p class="flex items-center text-[clamp(3rem,14vw,5rem)] font-medium leading-none tracking-[-0.065em] tabular-nums">
+                <p
+                  class={cn(
+                    "flex items-center text-[clamp(3rem,14vw,5rem)]",
+                    "font-medium leading-none tracking-[-0.065em] tabular-nums",
+                  )}
+                >
                   {stat.prefix && (
                     <svg
                       class="mr-1 h-[0.62em] w-[0.62em] shrink-0 fill-current text-(--yir-green)"
@@ -369,18 +430,18 @@ const iconPaths = {
   };
   lockPageScroll();
   const yearTitle = document.querySelector<HTMLElement>("[data-year-title]");
-  const counterWord = yearTitle?.querySelector<HTMLElement>(
-    "[data-counter-word]",
-  );
   const finalWord = yearTitle?.querySelector<HTMLElement>("[data-final-word]");
-  const digitSlots = [
-    ...(counterWord?.querySelectorAll<HTMLElement>(".year-digit") ?? []),
-  ];
   const finalDigits = [
     ...(finalWord?.querySelectorAll<HTMLElement>("[data-year-character]") ??
       []),
   ];
   let displayedProgress = 0;
+  const loaderFill = document.querySelector<HTMLElement>("[data-loader-fill]");
+  loaderFill?.style.setProperty("transform", "scaleX(0)");
+  const loaderCurrent = document.querySelector<HTMLElement>(
+    "[data-loader-current]",
+  );
+  const loaderNext = document.querySelector<HTMLElement>("[data-loader-next]");
   let progressFrame = 0;
   const setLoadingProgress = (progress: number) => {
     const target = Math.max(0, Math.min(100, progress));
@@ -390,11 +451,8 @@ const iconPaths = {
     const update = (now: number) => {
       const t = Math.min(1, (now - startedAt) / 160);
       displayedProgress = start + (target - start) * t;
-      const digits = `${Math.round(displayedProgress)}`.padStart(4, "0");
-      digitSlots.forEach((slot, index) => {
-        const digit = slot.querySelector<HTMLElement>("[data-digit]");
-        if (digit) digit.textContent = digits[index];
-      });
+      const amount = displayedProgress / 100;
+      loaderFill?.style.setProperty("transform", `scaleX(${amount})`);
       if (t < 1) progressFrame = requestAnimationFrame(update);
       else {
         displayedProgress = target;
@@ -404,68 +462,63 @@ const iconPaths = {
     progressFrame = requestAnimationFrame(update);
   };
   const animateYearChange = async () => {
-    if (!counterWord || !finalDigits.length) return;
-    const outgoing = digitSlots
-      .map((slot, index) => {
-        const character = slot.querySelector<HTMLElement>("[data-digit]");
-        return character?.animate(
-          [
-            { transform: "translate3d(0, 0, 0)", opacity: 1 },
-            { transform: "translate3d(0, -105%, 0)", opacity: 1 },
-          ],
-          {
-            duration: 600,
-            delay: index * 120,
-            easing: "cubic-bezier(0.2, 0.75, 0.25, 1)",
-            fill: "both",
-          },
-        ).finished;
-      })
-      .filter((animation): animation is Promise<Animation> =>
-        Boolean(animation),
-      );
+    if (!finalDigits.length) return;
     const incoming = finalDigits.map((digit, index) => {
-      digit.style.transform = "translate3d(0, 105%, 0)";
-      digit.style.opacity = "0";
       return digit.animate(
         [
-          { transform: "translate3d(0, 105%, 0)", opacity: 0 },
-          { transform: "translate3d(0, 0, 0)", opacity: 1 },
+          { opacity: 0, transform: "translate3d(0, 125%, 0)" },
+          { opacity: 1, transform: "translate3d(0, 0, 0)" },
         ],
         {
           duration: 620,
-          delay: 120 + index * 120,
+          delay: index * 120,
           easing: "cubic-bezier(0.2, 0.75, 0.25, 1)",
           fill: "both",
         },
       );
     });
-    await Promise.all([
-      ...outgoing,
-      ...incoming.map((animation) => animation.finished),
-    ]);
+    await Promise.all(incoming.map((animation) => animation.finished));
     incoming.forEach((animation) => animation.cancel());
-    counterWord.remove();
     finalDigits.forEach((digit) => {
-      digit.style.transform = "translate3d(0, 0, 0)";
       digit.style.opacity = "1";
+      digit.style.transform = "translate3d(0, 0, 0)";
     });
   };
   const dismissLoadingScreen = async () => {
     setLoadingProgress(100);
     await new Promise<void>((resolve) => window.setTimeout(resolve, 480));
-    await animateYearChange();
+    const loaderItems = [
+      loaderCurrent,
+      loaderFill?.parentElement,
+      loaderNext,
+    ].filter((item): item is HTMLElement => Boolean(item));
+    const loaderExit = Promise.all(
+      loaderItems.map(
+        (item, index) =>
+          item.animate(
+            [
+              { opacity: 1, transform: "translateY(0)" },
+              { opacity: 0, transform: "translateY(-24px)" },
+            ],
+            {
+              duration: 380,
+              delay: index * 180,
+              easing: "cubic-bezier(0.4, 0, 1, 1)",
+              fill: "forwards",
+            },
+          ).finished,
+      ),
+    );
+    await new Promise<void>((resolve) => window.setTimeout(resolve, 940));
+    yearTitle?.classList.add("opacity-100", "pointer-events-none");
+    await nextFrame();
+    const yearEntrance = animateYearChange();
+    await Promise.all([loaderExit, yearEntrance]);
     yearTitle?.setAttribute("aria-label", "2026");
     yearTitle?.setAttribute("role", "img");
-    yearTitle?.classList.add("is-scene-title");
     window.dispatchEvent(new Event("scroll"));
-    if (loadingScreen) {
-      loadingScreen.classList.add("is-leaving");
-      window.setTimeout(() => {
-        loadingScreen.remove();
-        unlockPageScroll();
-      }, 420);
-    }
+    loadingScreen?.remove();
+    unlockPageScroll();
   };
   const nextFrame = () =>
     new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
@@ -511,7 +564,7 @@ const iconPaths = {
       renderer.setClearColor(0x000000, 0);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio || 1, isSafari ? 1.25 : 1.5),
+        Math.min(window.devicePixelRatio || 1, isSafari ? 1.25 : 1.75),
       );
 
       const scene = new THREE.Scene();
@@ -1009,56 +1062,5 @@ const iconPaths = {
     --yir-green: #438568;
     --yir-red: #d16a60;
     --yir-purple: #8250df;
-  }
-
-  .loading-screen.is-leaving {
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 420ms ease;
-  }
-  .loading-title.is-scene-title {
-    pointer-events: none;
-  }
-  .year-word {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .year-word-final [data-year-character] {
-    opacity: 0;
-    transform: translate3d(0, 125%, 0);
-  }
-  .year-digit {
-    position: relative;
-    display: block;
-    flex: 0 0 0.68em;
-    width: 0.68em;
-    height: 1em;
-    overflow: hidden;
-  }
-  .year-digit > span {
-    position: absolute;
-    inset: 0;
-    display: block;
-    line-height: 0.8em;
-  }
-  .counter-character {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-    will-change: transform, opacity;
-  }
-  .loading-title:not(.is-intro-complete) .counter-character {
-    opacity: 0;
-    transform: translate3d(0, 110%, 0);
-    animation: year-digit-rise 620ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
-    animation-delay: var(--digit-delay);
-  }
-  @keyframes year-digit-rise {
-    to {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
   }
 </style>
