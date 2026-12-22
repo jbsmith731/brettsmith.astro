@@ -139,18 +139,54 @@ const prepareStory = async () => {
       mobileWarning &&
       mobileCards.length
     ) {
-      const mobileObserver = new IntersectionObserver(
+      const mobileTitleObserver = new IntersectionObserver(
         (entries) => {
           if (!entries.some((entry) => entry.isIntersecting)) return;
-          mobileObserver.disconnect();
+          mobileTitleObserver.disconnect();
           revealQueue = revealQueue.then(async () => {
             await reveal(mobileYearDigits, "105%", 100, 560);
-            await reveal([mobileWarning, ...mobileCards], "12px", 120, 420);
           });
+        },
+        { rootMargin: "0px 0px -20% 0px", threshold: 0.01 },
+      );
+      mobileTitleObserver.observe(mobileYearTitle);
+
+      const mobileContent = [mobileWarning, ...mobileCards];
+      const mobileContentObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .map((entry) => entry.target as HTMLElement);
+          if (!visible.length) return;
+          visible.forEach((element) =>
+            mobileContentObserver.unobserve(element),
+          );
+          revealQueue = revealQueue.then(() =>
+            Promise.all([
+              reveal(
+                visible.filter((element) =>
+                  element.matches("[data-mobile-card]"),
+                ),
+                "40px",
+                120,
+                420,
+              ),
+              reveal(
+                visible.filter(
+                  (element) => !element.matches("[data-mobile-card]"),
+                ),
+                "12px",
+                120,
+                420,
+              ),
+            ]).then(() => undefined),
+          );
         },
         { rootMargin: "0px 0px -10% 0px", threshold: 0.01 },
       );
-      mobileObserver.observe(mobileYearTitle);
+      mobileContent.forEach((element) =>
+        mobileContentObserver.observe(element),
+      );
     }
   } else {
     document

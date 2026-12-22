@@ -125,7 +125,7 @@ const iconPaths = {
     data-loading-screen
   ></div>
   <section
-    class="orbit-section relative h-[310svh] bg-surface-subtle max-[700px]:h-auto"
+    class="orbit-section relative h-[420svh] bg-surface-subtle max-[700px]:h-auto"
     aria-label="2026 year in review"
   >
     <div class="orbit-sticky sticky top-0 isolate h-svh min-h-155 overflow-hidden max-[700px]:relative max-[700px]:h-auto max-[700px]:min-h-0 max-[700px]:overflow-visible">
@@ -223,11 +223,7 @@ const iconPaths = {
             ))}
           </h1>
           <aside
-            class={cn(
-              "mb-2 flex items-start gap-2 rounded-xl border",
-              "border-accent/25 bg-accent/5 px-4 py-3",
-              "text-text-primary",
-            )}
+            class={cn("mb-2 flex items-start gap-2", "text-text-primary")}
             data-mobile-warning
           >
             <span
@@ -235,10 +231,10 @@ const iconPaths = {
               aria-hidden="true"
             ></span>
             <p class={cn(text({ size: "sm" }), "leading-snug")}>
-              <span class="font-medium">For the full experience</span>
-              <span class="mt-0.75 block text-text-muted">
-                Visit this year in review on a desktop computer.
-              </span>
+              <span class="font-medium">For the full experience</span>{" "}
+              <!-- <span class="text-text-muted"> -->
+              visit this page on desktop.
+              <!-- </span> -->
             </p>
           </aside>
           {stats.map((stat) => (
@@ -997,8 +993,8 @@ const iconPaths = {
 
 <style>
   .orbit-section {
-    --yir-green: #2e7d4f;
-    --yir-red: #b54850;
+    --yir-green: #438568;
+    --yir-red: #d16a60;
     --yir-purple: #8250df;
   }
 
