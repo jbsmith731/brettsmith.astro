@@ -352,12 +352,20 @@ const iconPaths = {
   );
   const lockPageScroll = () => {
     if (!loadingScreen) return;
+    document.documentElement.dataset.scrollLocked = "true";
     document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
+    window.dispatchEvent(
+      new CustomEvent("year-review-scroll-lock", { detail: true }),
+    );
   };
   const unlockPageScroll = () => {
+    delete document.documentElement.dataset.scrollLocked;
     document.documentElement.style.removeProperty("overflow");
     document.body.style.removeProperty("overflow");
+    window.dispatchEvent(
+      new CustomEvent("year-review-scroll-lock", { detail: false }),
+    );
   };
   lockPageScroll();
   const yearTitle = document.querySelector<HTMLElement>("[data-year-title]");
@@ -570,6 +578,7 @@ const iconPaths = {
       };
       let cardViews: CardView[] = [];
       let scrollProgress = 0;
+      let targetScrollProgress = 0;
       let nativeScrollProgress = 0;
       let initialRevealProgress = 0;
       let frame = 0;
@@ -725,6 +734,7 @@ const iconPaths = {
 
       const renderScene = () => {
         frame = 0;
+        scrollProgress += (targetScrollProgress - scrollProgress) * 0.08;
         const cardSpacing = sceneCardWidth * 1.2;
         const pathTravel =
           sceneViewWidth +
@@ -777,6 +787,9 @@ const iconPaths = {
           });
         }
         renderer.render(scene, camera);
+        if (Math.abs(targetScrollProgress - scrollProgress) > 0.0005) {
+          queueRender();
+        }
       };
 
       const queueRender = () => {
@@ -920,7 +933,7 @@ const iconPaths = {
                 Math.min(1, -section.getBoundingClientRect().top / range),
               )
             : 0;
-        scrollProgress =
+        targetScrollProgress =
           initialRevealProgress +
           nativeScrollProgress * (1 - initialRevealProgress);
         queueRender();

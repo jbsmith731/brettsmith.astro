@@ -98,4 +98,31 @@ const canonicalUrl = new URL(
   }
 </style>
 
+<script>
+  import Lenis from "lenis";
+  import "lenis/dist/lenis.css";
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const lenis = new Lenis({
+      lerp: 0.12,
+      smoothWheel: true,
+      syncTouch: false,
+      autoRaf: true,
+    });
+
+    if (document.documentElement.dataset.scrollLocked === "true") {
+      lenis.stop();
+    }
+
+    window.addEventListener("year-review-scroll-lock", (event) => {
+      const locked = (event as CustomEvent<boolean>).detail;
+      if (locked) {
+        lenis.stop();
+      } else {
+        lenis.start();
+        lenis.resize();
+      }
+    });
+  }
+</script>
 <script src="../scripts/year-in-review-story.ts"></script>
