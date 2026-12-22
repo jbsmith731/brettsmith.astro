@@ -1,0 +1,128 @@
+---
+import uncutSans from "../assets/fonts/UncutSans-Latin-Variable.woff2";
+import LogoMark from "../components/LogoMark.astro";
+import { TITLE, DESCRIPTION } from "../constants/seo.constants";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `2026 · Year in review · ${TITLE}`,
+  description = DESCRIPTION,
+} = Astro.props;
+const canonicalUrl = new URL(
+  Astro.url.pathname,
+  Astro.site ?? Astro.url,
+).toString();
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="preload"
+      href={uncutSans}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+  </head>
+  <body>
+    <header class="fixed inset-x-0 top-0 z-50 backdrop-blur-lg">
+      <div class="relative mx-auto flex h-16 w-full items-center justify-between px-[clamp(1.25rem,4.2vw,4.5rem)]">
+        <LogoMark />
+        <span class="absolute left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-xs leading-none tracking-[0.08em] text-text-muted">
+          YEAR IN REVIEW
+        </span>
+        <span
+          class="ml-auto grid aspect-square w-6 grid-cols-2 grid-rows-2 text-center font-mono text-[0.6875rem] font-medium leading-none tabular-nums"
+          aria-label="2026"
+        >
+          <span class="grid place-items-center">2</span>
+          <span class="grid place-items-center">0</span>
+          <span class="grid place-items-center">2</span>
+          <span class="grid place-items-center">6</span>
+        </span>
+      </div>
+    </header>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  html,
+  body {
+    min-height: 100%;
+    background: var(--color-surface-subtle);
+  }
+
+  body {
+    margin: 0;
+  }
+
+  .story-prepared .story-block h1,
+  .story-prepared .story-block h2,
+  .story-prepared .story-line,
+  .story-prepared .story-year-digit,
+  .story-prepared .mobile-year-digit,
+  .story-prepared [data-mobile-warning],
+  .story-prepared [data-mobile-card] {
+    opacity: 0;
+  }
+
+  .story-line {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .story-block h1,
+    .story-block h2,
+    .story-line,
+    .story-year-digit,
+    .mobile-year-digit,
+    [data-mobile-warning],
+    [data-mobile-card] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import Lenis from "lenis";
+  import "lenis/dist/lenis.css";
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const lenis = new Lenis({
+      lerp: 0.12,
+      smoothWheel: true,
+      syncTouch: false,
+      autoRaf: true,
+    });
+
+    if (document.documentElement.dataset.scrollLocked === "true") {
+      lenis.stop();
+    }
+
+    window.addEventListener("year-review-scroll-lock", (event) => {
+      const locked = (event as CustomEvent<boolean>).detail;
+      if (locked) {
+        lenis.stop();
+      } else {
+        lenis.start();
+        lenis.resize();
+      }
+    });
+  }
+</script>
+<script src="../scripts/year-in-review-story.ts"></script>
